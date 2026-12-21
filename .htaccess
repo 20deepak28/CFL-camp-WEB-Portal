@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<FilesMatch "\.(sqlite|sqlite3|db)$">
+    Require all denied
+</FilesMatch>
