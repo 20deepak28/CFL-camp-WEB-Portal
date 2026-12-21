@@ -1,0 +1,7 @@
+data/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+credentials.php
+*PRIVATE*
