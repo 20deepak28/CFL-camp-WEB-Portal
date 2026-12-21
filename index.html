@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>CFL Camp Web Portal — PriyaSakhi Mahila Sangh</title>
+ <meta name="theme-color" content="#0f766e" />
+ <meta name="robots" content="noindex, nofollow" />
+ <meta name="mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-title" content="CFL Portal" />
+ <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+ <link rel="icon" type="image/png" href="icons/icon-192.png" />
+ <link rel="manifest" href="manifest.json" />
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+ <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+ <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+ <style>
+ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+ .tab-active { border-bottom: 2px solid #0f766e; color: #0f766e; font-weight: 600; }
+ .no-scrollbar::-webkit-scrollbar { display: none; }
+ .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+ body { font-variant-numeric: tabular-nums; }
+ button, select, input, a { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+ button:not(:disabled):not(.tab-active):hover { box-shadow: 0 1px 4px rgba(15, 23, 42, .10); }
+ :focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+ .exec-tile { border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; background: #fff; text-align: left; }
+ button.exec-tile:hover { border-color: #5eead4; }
+ .exec-chip { padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 600; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+ .exec-chip.on { background: #0f766e; border-color: #0f766e; color: #fff; }
+ </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+ <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+ <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+ <div class="flex items-center gap-3 min-w-0">
+ <div class="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+ CFL
+ </div>
+ <div class="min-w-0">
+ <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">CFL Camp Web Portal</h1>
+ <p class="text-xs text-slate-500 truncate" id="header-subtitle">PriyaSakhi Mahila Sangh &bull; Financial Literacy Camps</p>
+ </div>
+ </div>
+
+ <button type="button" id="profile-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 transition shrink-0 ml-auto mr-2" onclick="openProfile()">
+ <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+ <span>My Profile</span>
+ </button>
+
+ <button type="button" id="logout-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 transition shrink-0">
+ <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+ <span>Sign Out</span>
+ </button>
+ </div>
+ </header>
+
+ <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+ <!-- LOGIN VIEW -->
+ <section id="login-view" class="max-w-4xl mx-auto">
+ <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
+ <div class="bg-teal-800 text-white p-6 sm:p-8 flex flex-col justify-between">
+ <div>
+ <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-700/80 text-teal-100 text-xs font-medium mb-4">
+ <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+ PriyaSakhi Mahila Sangh
+ </span>
+ <h2 class="text-2xl font-bold mb-3">CFL Camp Tracking &amp; Reporting</h2>
+ <p class="text-teal-100 text-sm leading-relaxed mb-6">
+ Sign in with your registered mobile number and PIN to view your camp schedule, submit daily camp reports with photos, and monitor attendance.
+ </p>
+ <div class="space-y-2.5 text-xs text-teal-100">
+ <div class="flex items-center gap-2">
+ <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-300 shrink-0"></i>
+ <span>Trainers: View today’s camps, upcoming plan &amp; My Work</span>
+ </div>
+ <div class="flex items-center gap-2">
+ <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-300 shrink-0"></i>
+ <span>Submit camp status &amp; photo within the 7-day reporting window</span>
+ </div>
+ <div class="flex items-center gap-2">
+ <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-300 shrink-0"></i>
+ <span>Admins: Clean &amp; publish plans, review reports &amp; export Excel</span>
+ </div>
+ </div>
+ </div>
+ <div class="mt-8 pt-4 border-t border-teal-700/70 text-xs text-teal-200">
+ Need help logging in or reopening a locked camp? Contact your Admin.
+ </div>
+ </div>
+
+ <div class="p-6 sm:p-8">
+ <form id="login-form" class="space-y-4">
+ <div>
+ <label for="login-id" class="block text-xs font-semibold text-slate-700 mb-1" id="login-id-label">Mobile number</label>
+ <input id="login-id" type="text" required autocomplete="username" placeholder="10-digit mobile number (or your ID)" inputmode="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+ </div>
+
+ <div id="coord-mobile-wrap" class="hidden">
+ <label for="login-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Registered Mobile Number (Optional)</label>
+ <input id="login-mobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+ </div>
+
+ <div>
+ <label for="login-pin" class="block text-xs font-semibold text-slate-700 mb-1">PIN</label>
+ <input id="login-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="current-password" placeholder="4-digit PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+ </div>
+
+ <div id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+ <button type="submit" id="login-submit-btn" class="w-full py-2.5 px-4 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl text-sm transition flex items-center justify-center gap-2">
+ <i data-lucide="log-in" class="w-4 h-4"></i>
+ <span>Sign In</span>
+ </button>
+ </form>
+ </div>
+ </div>
+ </section>
+
+ <!-- TRAINER MOBILE VIEW -->
+ <section id="trainer-view" class="hidden max-w-md mx-auto">
+ <div class="bg-teal-800 text-white rounded-2xl p-4 mb-4 shadow-sm flex items-center justify-between">
+ <div>
+ <div class="text-xs text-teal-200">Logged in</div>
+ <div class="text-base font-bold" id="trainer-name-display"></div>
+ <div class="text-xs text-teal-100" id="trainer-meta-display"></div>
+ </div>
+ <div class="text-right">
+ <div class="text-xs text-teal-200">Today</div>
+ <div class="text-sm font-semibold" id="trainer-today-date"></div>
+ </div>
+ </div>
+
+ <div id="trainer-summary" class="mb-4"></div>
+
+ <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar pb-1">
+ <button type="button" data-trainer-tab="today" class="trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white shrink-0">
+ Today's (<span id="count-today">0</span>)
+ </button>
+ <button type="button" data-trainer-tab="pending" class="trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 shrink-0">
+ Pending 7-Day (<span id="count-pending">0</span>)
+ </button>
+ <button type="button" data-trainer-tab="completed" class="trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 shrink-0">
+ Submitted / Locked (<span id="count-completed">0</span>)
+ </button>
+ <button type="button" data-trainer-tab="mywork" class="trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 shrink-0">
+ My Work (<span id="count-mywork">0</span>)
+ </button>
+ </div>
+
+ <div id="trainer-mywork-bar" class="hidden mb-3 bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+ <div class="flex items-center justify-between gap-2">
+ <div>
+ <div class="text-xs font-bold text-slate-900">My Work (Historical Records)</div>
+ <div class="text-[11px] text-slate-500">Past camps imported by Admin</div>
+ </div>
+ <select id="mywork-year-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+ <option value="ALL">All Years</option>
+ <option value="2026">2026</option>
+ <option value="2025">2025</option>
+ </select>
+ </div>
+ <div class="grid grid-cols-2 gap-2 text-center">
+ <div class="bg-teal-50 rounded-xl p-2 border border-teal-100">
+ <div class="text-[11px] text-teal-700 font-medium">Past Camps</div>
+ <div class="text-base font-bold text-teal-900" id="mywork-total-camps">0</div>
+ </div>
+ <div class="bg-emerald-50 rounded-xl p-2 border border-emerald-100">
+ <div class="text-[11px] text-emerald-700 font-medium">Total Attendees</div>
+ <div class="text-base font-bold text-emerald-900" id="mywork-total-att">0</div>
+ </div>
+ </div>
+ </div>
+
+ <div id="trainer-camps-list" class="space-y-3"></div>
+
+ <div id="trainer-weekly-section" class="mt-6 pt-5 border-t border-slate-200">
+ <div class="flex items-center justify-between mb-3">
+ <div>
+ <h3 class="text-sm font-bold text-slate-900">Upcoming Plan (Next 7 Days)</h3>
+ <p class="text-[11px] text-slate-500">Scheduled camps ahead</p>
+ </div>
+ <span id="weekly-count-badge" class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200">0 camps</span>
+ </div>
+ <div id="trainer-weekly-list" class="space-y-2.5"></div>
+ </div>
+ </section>
+
+ <!-- COORDINATOR DASHBOARD VIEW -->
+ <section id="coordinator-view" class="hidden space-y-6">
+ <div class="bg-white rounded-xl border border-slate-200 px-3 sm:px-4 flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar">
+ <button type="button" data-coord-tab="dashboard" class="coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap tab-active">
+ Dashboard &amp; Excel
+ </button>
+ <button type="button" data-coord-tab="camps" class="coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:text-slate-900">
+ Review &amp; Manage Camps
+ </button>
+ <button type="button" data-coord-tab="upload" class="coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:text-slate-900">
+ Upload &amp; Clean Plan
+ </button>
+ <button type="button" data-coord-tab="masters" class="coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:text-slate-900">
+ CFLs, Villages &amp; Accounts
+ </button>
+ </div>
+
+ <!-- TAB 1: DASHBOARD -->
+ <div id="coord-tab-dashboard" class="space-y-6">
+ <div id="action-centre" class="space-y-4"></div>
+
+ <section id="exec-bar" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3" aria-label="Management overview">
+ <div class="flex flex-wrap items-start justify-between gap-2">
+ <div>
+ <h3 class="text-base font-bold text-slate-900">Management overview</h3>
+ <p id="exec-filter-summary" class="text-xs text-slate-500 mt-0.5"></p>
+ </div>
+ <div id="exec-presets" class="flex flex-wrap gap-1.5">
+ <button type="button" data-exec-preset="month" class="exec-chip">This month</button>
+ <button type="button" data-exec-preset="overdue" class="exec-chip">Overdue &amp; Locked</button>
+ <button type="button" data-exec-preset="attention" class="exec-chip">Needs attention</button>
+ <button type="button" data-exec-preset="all" class="exec-chip">All camps</button>
+ </div>
+ </div>
+ <div id="kpi-cards" class="grid grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+ <div class="grid grid-cols-2 md:grid-cols-6 gap-2 text-xs">
+ <select id="exec-cfl" aria-label="Filter by CFL" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white"></select>
+ <select id="exec-block" aria-label="Filter by block" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white"></select>
+ <select id="exec-status" aria-label="Filter by status" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white col-span-2 md:col-span-2"></select>
+ <input type="date" id="exec-from" aria-label="From date" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white" />
+ <input type="date" id="exec-to" aria-label="To date" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white" />
+ </div>
+ <div class="flex justify-end"><button type="button" id="exec-reset" class="px-3 py-1.5 rounded-lg border border-slate-300 text-[11px] font-semibold text-slate-700 bg-white">Reset filters</button></div>
+ </section>
+
+ <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+ <h3 class="text-sm font-semibold text-slate-800 mb-3">Camp Execution Status</h3>
+ <div class="relative h-64">
+ <canvas id="statusChart"></canvas>
+ </div>
+ </div>
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+ <h3 class="text-sm font-semibold text-slate-800 mb-3">Attendees by Gender (Reported Camps)</h3>
+ <div class="relative h-64">
+ <canvas id="attendanceChart"></canvas>
+ </div>
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 xl:col-span-2">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <div>
+ <h3 class="text-sm font-bold text-slate-900">Trainer &amp; CFL accountability</h3>
+ <p class="text-xs text-slate-500">One card per CFL: reported, planned, overdue and reach. Click a CFL name to see its team. Follows the filters above.</p>
+ </div>
+ 
+ </div>
+ <div id="dashboard-trainer-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+ <div>
+ <h3 class="text-sm font-bold text-slate-900">CFL Completion &amp; Attendance Summary</h3>
+ <p class="text-xs text-slate-500">Compact CFL-wise completion rate and total attendees.</p>
+ </div>
+ <div id="dashboard-cfl-summary" class="divide-y divide-slate-100 text-xs max-h-80 overflow-y-auto pr-1"></div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 p-5">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+ <div>
+ <h3 class="text-base font-bold text-slate-900">Camp Report Excel (.csv) Download</h3>
+ <p class="text-xs text-slate-500 mt-0.5">Exports exactly the camps shown by the filters above, with a header listing the filters and the export date.</p>
+ </div>
+ <div class="flex flex-wrap items-center gap-2">
+ <span id="export-count" class="text-xs font-medium text-slate-600"></span>
+ <button type="button" id="download-camp-excel-btn" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition">
+ <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+ <span>Download CSV (filtered)</span>
+ </button>
+ <button type="button" id="download-camp-xlsx-btn" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition">Excel with summaries (filtered, .xlsx)</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- TAB 2: REVIEW & MANAGE CAMPS -->
+ <div id="coord-tab-camps" class="hidden space-y-4">
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+ <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+ <div class="flex flex-wrap items-center gap-2">
+ <input id="camp-search" type="text" placeholder="Search Camp ID, village, trainer..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-52 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+ <select id="camp-cfl-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+ <option value="ALL">All CFL Centers</option>
+ </select>
+ <select id="camp-block-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+ <option value="ALL">All Blocks</option>
+ </select>
+ <select id="camp-status-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+ <option value="ALL">All Statuses</option>
+ <option value="Planned">Planned</option>
+ <option value="Done">Done</option>
+ <option value="Cancelled">Cancelled</option>
+ <option value="Postponed">Postponed</option>
+ <option value="Locked">Locked (&gt;7 days)</option>
+ </select>
+ <div class="flex items-center gap-1.5 text-xs text-slate-600">
+ <span class="text-[11px] font-medium">From</span>
+ <input id="camp-date-from" type="date" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+ <span class="text-[11px] font-medium">To</span>
+ <input id="camp-date-to" type="date" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+ </div>
+ </div>
+ <div class="flex items-center gap-2 self-start lg:self-auto shrink-0">
+ <button type="button" id="quick-locked-filter-btn" class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition">
+ Locked (&gt;7d)
+ </button>
+ <button type="button" id="reset-camp-filters-btn" class="px-2.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-medium transition">
+ Clear
+ </button>
+ <button type="button" id="open-add-camp-btn" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+ <i data-lucide="plus" class="w-4 h-4"></i>
+ <span>Add New Camp</span>
+ </button>
+ </div>
+ </div>
+
+ <div id="bulk-camp-actions-bar" class="hidden pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+ <div class="flex items-center gap-2">
+ <span id="selected-camps-count" class="font-semibold text-teal-800">0 camp(s) selected</span>
+ <button type="button" id="select-visible-locked-btn" class="text-[11px] font-semibold text-amber-700 hover:underline">Select All Locked</button>
+ </div>
+ <div class="flex items-center gap-2">
+ <button type="button" id="bulk-reopen-btn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+ Bulk Reopen Selected
+ </button>
+ <button type="button" id="clear-camp-selection-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs">
+ Deselect
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+ <div class="overflow-x-auto">
+ <table class="w-full text-left border-collapse text-xs">
+ <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+ <tr>
+ <th class="py-3 px-3 w-8"><input type="checkbox" id="select-all-camps-cb" class="rounded border-slate-300 text-teal-700" title="Select all visible camps" /></th>
+ <th class="py-3 px-3">Camp ID</th>
+ <th class="py-3 px-3">Date</th>
+ <th class="py-3 px-3">Location (District / Village)</th>
+ <th class="py-3 px-3">CFL</th>
+ <th class="py-3 px-3">Status</th>
+ <th class="py-3 px-3">Attendance</th>
+ <th class="py-3 px-3 text-right">Actions</th>
+ </tr>
+ </thead>
+ <tbody id="coord-camps-tbody" class="divide-y divide-slate-100"></tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <!-- TAB 3: UPLOAD & CLEAN PLAN + HISTORICAL IMPORT -->
+ <div id="coord-tab-upload" class="hidden space-y-5">
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+ <h3 class="text-base font-bold text-slate-900 mb-1">Upload &amp; Publish Camp Plan</h3>
+ <p class="text-xs text-slate-500 mb-4">Upload a monthly/multi-month Excel (.xlsx) or CSV plan, preview and normalize village/GP/date fields, and publish directly to the SQLite database.</p>
+
+ <div class="mb-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+ <div class="flex items-center justify-between mb-2 gap-2">
+ <span class="text-xs font-semibold text-slate-700">Target CFL Centers</span>
+ <div class="flex items-center gap-2">
+ <span id="plan-cfl-counter" class="text-[11px] font-semibold text-teal-700">0 CFL(s) selected</span>
+ <button type="button" id="select-all-cfls-btn" class="text-[11px] font-semibold text-teal-700 hover:underline">Select All</button>
+ </div>
+ </div>
+ <div id="plan-cfl-pills" class="flex flex-wrap gap-1.5"></div>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+ <div>
+  <label class="block text-xs font-semibold text-slate-700 mb-1">Plan period</label>
+
+  <div class="flex flex-wrap gap-1.5 mb-2" id="plan-presets">
+    <button type="button" data-n="1" class="px-2.5 py-1 rounded-full border border-slate-300 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">This month</button>
+    <button type="button" data-n="3" class="px-2.5 py-1 rounded-full border border-slate-300 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">Next 3 months</button>
+    <button type="button" data-n="6" class="px-2.5 py-1 rounded-full border border-slate-300 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">Next 6 months</button>
+  </div>
+
+  <div id="plan-month-grid" class="grid grid-cols-4 gap-1.5" role="group" aria-label="Choose plan months"></div>
+  <p id="plan-range-summary" class="mt-2 text-[11px] text-slate-500">Tap a start month, then an end month.</p>
+
+  <fieldset class="mt-3 space-y-1.5">
+    <legend class="text-xs font-semibold text-slate-700 mb-1">When camps already exist in these months</legend>
+    <label class="flex items-start gap-2 text-xs text-slate-700">
+      <input type="radio" name="plan-mode" value="add_new" checked class="mt-0.5">
+      <span><b>Add new camps only</b><br><span class="text-slate-500">Keeps every existing camp untouched.</span></span>
+    </label>
+    <label class="flex items-start gap-2 text-xs text-slate-700">
+      <input type="radio" name="plan-mode" value="replace_unreported" class="mt-0.5">
+      <span><b>Replace camps not yet reported</b><br><span class="text-slate-500">Submitted camps and photos are never changed.</span></span>
+    </label>
+  </fieldset>
+
+  <input type="hidden" id="plan-duration" value="1 Month">
+</div>
+
+
+
+ <div>
+ <label for="plan-csv-input" class="block text-xs font-semibold text-slate-700 mb-1">Upload Excel (.xlsx) or CSV File</label>
+ <input id="plan-csv-input" type="file" accept=".csv,.xlsx,.xls" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" />
+ </div>
+ </div>
+
+ <div id="plan-staging-area" class="hidden mt-5 pt-5 border-t border-slate-200 space-y-4">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+ <div>
+ <h4 class="text-sm font-bold text-slate-800">Plan Cleaning &amp; Validation Preview</h4>
+ <p class="text-xs text-slate-500" id="staging-summary"></p>
+ </div>
+ <div class="flex gap-2">
+ <button type="button" id="clean-plan-btn" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+ <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+ <span>Clean &amp; Normalize Data</span>
+ </button>
+ <button type="button" id="commit-plan-btn" class="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 disabled:opacity-40" disabled>
+ <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+ <span>Generate Camp IDs &amp; Publish</span>
+ </button>
+ </div>
+ </div>
+
+ <div class="overflow-x-auto border border-slate-200 rounded-xl">
+ <table class="w-full text-left text-xs">
+ <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+ <tr>
+ <th class="py-2 px-3">#</th>
+ <th class="py-2 px-3">CFL / Block</th>
+ <th class="py-2 px-3">Village / GP (LGD)</th>
+ <th class="py-2 px-3">Date &amp; Time</th>
+ <th class="py-2 px-3">Type / Pop</th>
+ <th class="py-2 px-3">Camps</th>
+ <th class="py-2 px-3">Status</th>
+ </tr>
+ </thead>
+ <tbody id="staging-tbody" class="divide-y divide-slate-100"></tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <div id="pastwork-card" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+ <h3 class="text-base font-bold text-slate-900 mb-1">Import Historical Camp Records (April 2025 Onwards)</h3>
+ <p class="text-xs text-slate-500 mb-4">Upload an Excel (.xlsx) or CSV file of historical camps. Existing database records are never overwritten or deleted.</p>
+ <div class="max-w-md">
+ <label for="past-work-input" class="block text-xs font-semibold text-slate-700 mb-1">Select Historical File (.csv / .xlsx)</label>
+ <input id="past-work-input" type="file" accept=".csv,.xlsx,.xls" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" />
+ </div>
+ <div id="past-work-summary" class="mt-3 text-xs text-slate-600"></div>
+ </div>
+ </div>
+
+ <!-- TAB 4: MASTERS -->
+ <div id="coord-tab-masters" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+ <div class="flex items-center justify-between gap-2 flex-wrap">
+ <h3 class="text-sm font-bold text-slate-900">Trainers</h3>
+ <div class="flex items-center gap-3">
+ <button type="button" id="add-trainer-toggle" class="text-xs font-semibold text-teal-700 hover:underline">+ Add Trainer</button>
+ <button type="button" id="deactivate-trainer-toggle" class="text-xs font-semibold text-rose-700 hover:underline">Deactivate / Reactivate</button>
+ </div>
+ </div>
+ <form id="add-trainer-form" class="hidden grid grid-cols-2 gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
+ <input id="new-trn-name" type="text" placeholder="Full Name" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-trn-mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile Number" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-trn-user" type="text" placeholder="Username (e.g. RAVI_INDORE)" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-trn-pin" type="password" placeholder="4+ digit PIN" minlength="4" maxlength="12" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-trn-cfl" type="text" placeholder="Assigned CFL (e.g. INDORE)" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-trn-dist" type="text" placeholder="District (default INDORE)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <button type="submit" class="col-span-2 py-1.5 bg-teal-700 text-white rounded-lg text-xs font-semibold">Save Trainer to Database</button>
+ </form>
+ <form id="deactivate-trainer-form" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 bg-rose-50/60 rounded-xl border border-rose-200">
+ <select id="manage-trn-select" required class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"></select>
+ <button type="submit" id="manage-trn-submit" class="px-3 py-1.5 bg-rose-700 text-white rounded-lg text-xs font-semibold">Deactivate</button>
+ </form>
+ <label class="flex items-center gap-1.5 text-[11px] text-slate-600"><input type="checkbox" id="show-past-cb" class="rounded border-slate-300 text-teal-700" /> Show past employees (Trainers and Block Coordinators)</label>
+ <div id="masters-trainers-list" class="divide-y divide-slate-100 text-xs"></div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+ <div class="flex items-center justify-between gap-2 flex-wrap">
+ <div>
+ <h3 class="text-sm font-bold text-slate-900">Block Coordinators</h3>
+ <p class="text-[11px] text-slate-500">Same workflow &amp; camp reporting options as Trainers</p>
+ </div>
+ <div class="flex items-center gap-3">
+ <button type="button" id="add-block-coord-toggle" class="text-xs font-semibold text-teal-700 hover:underline">+ Add Block Coordinator</button>
+ <button type="button" id="deactivate-bc-toggle" class="text-xs font-semibold text-rose-700 hover:underline">Deactivate / Reactivate</button>
+ </div>
+ </div>
+ <form id="add-block-coord-form" class="hidden grid grid-cols-2 gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
+ <input id="new-bc-name" type="text" placeholder="Full Name" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile Number" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-user" type="text" placeholder="Username (e.g. BC_KHACHROD)" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-pin" type="password" placeholder="4+ digit PIN" minlength="4" maxlength="12" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-cfl" type="text" placeholder="Assigned CFL (e.g. KHACHROD)" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-block" type="text" placeholder="Block Name (e.g. Khachrod)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-bc-dist" type="text" placeholder="District (default INDORE)" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <button type="submit" class="col-span-2 py-1.5 bg-teal-700 text-white rounded-lg text-xs font-semibold">Save Block Coordinator to Database</button>
+ </form>
+ <form id="deactivate-bc-form" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 bg-rose-50/60 rounded-xl border border-rose-200">
+ <select id="manage-bc-select" required class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"></select>
+ <button type="submit" id="manage-bc-submit" class="px-3 py-1.5 bg-rose-700 text-white rounded-lg text-xs font-semibold">Deactivate</button>
+ </form>
+ <div id="masters-block-coords-list" class="divide-y divide-slate-100 text-xs"></div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+ <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-slate-900">Admin Accounts</h3><button type="button" id="add-admin-btn" class="hidden text-xs font-semibold text-teal-700 hover:underline">+ Add Admin</button></div>
+ <div id="masters-coords-list" class="divide-y divide-slate-100 text-xs"></div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 lg:col-span-2">
+ <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+ <h3 class="text-sm font-bold text-slate-900">CFLs, Districts, Blocks, Villages &amp; Gram Panchayats</h3>
+ <div class="flex items-center gap-3 flex-wrap">
+ <input id="masters-location-search" type="text" placeholder="Filter CFL, district, block, village, GP..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-60 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+ <button type="button" id="add-village-toggle" class="text-xs font-semibold text-teal-700 hover:underline">+ Add Village / CFL</button>
+ </div>
+ </div>
+ <form id="add-village-form" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
+ <input id="new-loc-district" type="text" placeholder="District" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-loc-cfl" type="text" placeholder="CFL Name" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-loc-block" type="text" placeholder="Block" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-loc-village" type="text" placeholder="Village" required class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <input id="new-loc-gp" type="text" placeholder="Gram Panchayat" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+ <button type="submit" class="col-span-2 sm:col-span-5 py-1.5 bg-teal-700 text-white rounded-lg text-xs font-semibold">Save Location to Database</button>
+ </form>
+ <div class="overflow-x-auto">
+ <table class="w-full text-left text-xs">
+ <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+ <tr>
+ <th class="py-2 px-3">District</th>
+ <th class="py-2 px-3">CFL Name</th>
+ <th class="py-2 px-3">Block</th>
+ <th class="py-2 px-3">Village</th>
+ <th class="py-2 px-3">Gram Panchayat</th>
+ <th class="py-2 px-3 text-right">Actions</th>
+ </tr>
+ </thead>
+ <tbody id="masters-locations-tbody" class="divide-y divide-slate-100"></tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+ </section>
+ </main>
+
+ <!-- MODAL: SUBMIT / EDIT CAMP -->
+ <div id="camp-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+ <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200">
+ <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+ <div>
+ <h3 class="text-sm font-bold text-slate-900" id="modal-title">Camp Report</h3>
+ <p class="text-xs text-slate-500" id="modal-subtitle"></p>
+ <div id="modal-context" class="hidden mt-1.5 text-[11px] text-slate-600 space-y-0.5"></div>
+ </div>
+ <button type="button" id="close-camp-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+ <i data-lucide="x" class="w-4 h-4"></i>
+ </button>
+ </div>
+
+ <form id="camp-modal-form" class="p-5 space-y-4 text-xs">
+ <input type="hidden" id="modal-camp-id" />
+
+ <div class="grid grid-cols-2 gap-3">
+ <div>
+ <label for="modal-status" class="block font-semibold text-slate-700 mb-1">Camp Status</label>
+ <select id="modal-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+ <option value="Done">Done</option>
+ <option value="Cancelled">Cancelled</option>
+ <option value="Postponed">Postponed</option>
+ </select>
+ </div>
+ <div id="modal-date-wrap">
+ <label for="modal-date" class="block font-semibold text-slate-700 mb-1">Date of Program</label>
+ <input id="modal-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+ </div>
+ </div>
+
+ <div id="modal-coord-fields" style="display:none" class="hidden p-3 bg-slate-50 rounded-xl border border-slate-200">
+ <label for="modal-trainer" class="block font-semibold text-slate-700 mb-1">Trainer <span class="font-normal text-slate-500">(optional)</span></label>
+ <select id="modal-trainer" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white"></select>
+ </div>
+
+ <div id="modal-photo-section" class="space-y-2">
+ <label class="block font-semibold text-slate-700">Camp Photo</label>
+ <div class="grid grid-cols-2 gap-2">
+ <button type="button" id="photo-camera-btn" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition">
+ <i data-lucide="camera" class="w-4 h-4"></i><span>Take Photo</span>
+ </button>
+ <button type="button" id="photo-gallery-btn" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+ <i data-lucide="image" class="w-4 h-4"></i><span>From Gallery</span>
+ </button>
+ </div>
+ <input id="modal-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+ <input id="modal-photo-gallery" type="file" accept="image/*" class="hidden" />
+ <div id="modal-photo-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+ <img id="modal-photo-preview" src="" alt="Camp preview" class="w-full h-40 object-cover" />
+ </div>
+ </div>
+
+ <div id="modal-attendance-section" class="space-y-3">
+ <div class="grid grid-cols-4 gap-2">
+ <div>
+ <label for="modal-m" class="block font-semibold text-slate-700 mb-1">Male (M)</label>
+ <input id="modal-m" type="number" min="0" value="0" class="att-input w-full px-2.5 py-2 rounded-xl border border-slate-300" />
+ </div>
+ <div>
+ <label for="modal-f" class="block font-semibold text-slate-700 mb-1">Female (F)</label>
+ <input id="modal-f" type="number" min="0" value="0" class="att-input w-full px-2.5 py-2 rounded-xl border border-slate-300" />
+ </div>
+ <div>
+ <label for="modal-others" class="block font-semibold text-slate-700 mb-1">Others</label>
+ <input id="modal-others" type="number" min="0" value="0" class="att-input w-full px-2.5 py-2 rounded-xl border border-slate-300" />
+ </div>
+ <div>
+ <label for="modal-total" class="block font-semibold text-slate-700 mb-1">Total</label>
+ <input id="modal-total" type="number" readonly class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-100 font-bold text-slate-800" />
+ </div>
+ </div>
+
+ <div>
+ <label for="modal-venue" class="block font-semibold text-slate-700 mb-1">Program Venue</label>
+ <div class="flex flex-wrap gap-1.5 mb-2" id="venue-chips">
+ <button type="button" data-venue-chip="Anganwadi" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Anganwadi</button>
+ <button type="button" data-venue-chip="Panchayat Bhavan" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Panchayat Bhavan</button>
+ <button type="button" data-venue-chip="Chaupal" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Chaupal</button>
+ <button type="button" data-venue-chip="Community Hall" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Community Hall</button>
+ <button type="button" data-venue-chip="Home" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Home</button>
+ <button type="button" data-venue-chip="Other" class="venue-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-medium hover:border-teal-600">Other</button>
+ </div>
+ <input id="modal-venue" type="text" placeholder="e.g. Anganwadi / Panchayat Bhavan" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+ </div>
+
+ <div id="modal-cotrainers-wrap" class="hidden">
+ <label class="block font-semibold text-slate-700 mb-1">Other trainers who ran this camp <span class="font-normal text-slate-500">(optional)</span></label>
+ <div id="modal-cotrainers" class="flex flex-wrap gap-1.5"></div>
+ </div>
+
+ <div>
+ <label for="modal-touchpoint" class="block font-semibold text-slate-700 mb-1">Touchpoint / Nature of Program</label>
+ <select id="modal-touchpoint" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+ <option value="One to One & Group Meetings">One to One &amp; Group Meetings</option>
+ <option value="Financial Literacy Awareness Camps (with Display of VideoAudio Series)">Financial Literacy Awareness Camps (Video/Audio)</option>
+ <option value="Flip Book Training,Awareness Linkage Camps,Audio Visual Training">Flip Book Training &amp; Awareness Linkage Camps</option>
+ <option value="Awareness Linkage Camps">Awareness Linkage Camps</option>
+ <option value="Campaign in Gramsabha,One to One & Group Meetings">Campaign in Gramsabha</option>
+ </select>
+ </div>
+
+ <div>
+ <span class="block font-semibold text-slate-700 mb-1.5">Topics Covered</span>
+ <div id="modal-topics-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200"></div>
+ </div>
+
+ <div>
+ <label for="modal-methods" class="block font-semibold text-slate-700 mb-1">Training Method</label>
+ <select id="modal-methods" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+ <option value="Case Studies">Case Studies</option>
+ <option value="Role Play">Role Play</option>
+ <option value="Lecture or Power Point Presentation">Lecture or Power Point Presentation</option>
+ <option value="AV">AV (Audio Visual)</option>
+ <option value="Games">Games</option>
+ </select>
+ </div>
+
+ <div>
+ <label for="modal-other-topics" class="block font-semibold text-slate-700 mb-1">Other Topics / Remarks (Optional)</label>
+ <input id="modal-other-topics" type="text" placeholder="e.g. PMSBY, PMJJBY, SHG linkage, Digital safety" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+ </div>
+ </div>
+
+ <div class="pt-2 flex justify-end gap-2">
+ <button type="button" id="cancel-camp-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50">Cancel</button>
+ <button type="submit" id="save-camp-modal-btn" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold">Save &amp; Submit</button>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <!-- MODAL: ADD NEW CAMP -->
+ <div id="add-camp-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+ <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 p-5 space-y-4 text-xs">
+ <div class="flex items-center justify-between">
+ <h3 class="text-sm font-bold text-slate-900">Add New Camp</h3>
+ <button type="button" id="close-add-camp-modal" class="p-1 text-slate-400 hover:text-slate-700">
+ <i data-lucide="x" class="w-4 h-4"></i>
+ </button>
+ </div>
+ <form id="add-camp-form" class="space-y-3">
+ <div>
+ <label for="add-camp-location" class="block font-semibold text-slate-700 mb-1">Village / CFL Location</label>
+ <select id="add-camp-location" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select>
+ </div>
+ <div class="grid grid-cols-2 gap-3">
+ <div>
+ <label for="add-camp-date" class="block font-semibold text-slate-700 mb-1">Date of Program</label>
+ <input id="add-camp-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+ </div>
+ <div style="display:none">
+ <label for="add-camp-trainer" class="block font-semibold text-slate-700 mb-1">Trainer <span class="font-normal text-slate-500">(optional)</span></label>
+ <select id="add-camp-trainer" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select>
+ </div>
+ </div>
+ <div>
+ <label for="add-camp-venue" class="block font-semibold text-slate-700 mb-1">Program Venue</label>
+ <input id="add-camp-venue" type="text" required placeholder="e.g. Gram Panchayat Bhavan" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+ </div>
+ <div class="pt-2 flex justify-end gap-2">
+ <button type="button" id="cancel-add-camp" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium">Cancel</button>
+ <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white font-semibold">Create Camp</button>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <script>
+ const TOPIC_TAGS = [
+ 'Insurance', 'Numeracy', 'Basic FL', 'Savings', 'Digital',
+ 'Budgeting', 'Pension', 'Products', 'Grievance', 'Consumer Rights',
+ 'Credit', 'Business', 'Other'
+ ];
+
+ const ALL_CFLS = [
+ 'INDORE', 'GHATIYA', 'KHACHROD', 'DEWAS', 'SONKATCH',
+ 'BARWANI', 'NIWALI', 'CHHAIGAON MAKHAN', 'NALKHEDA', 'NISARPUR'
+ ];
+
+ // CFL admins only ever see and plan their own CFL; head office sees every known CFL
+ function planCfls() {
+ const u = state.currentUser;
+ if (u && u.scope_cfl) return [String(u.scope_cfl).toUpperCase()];
+ const set = new Set(ALL_CFLS);
+ [...(state.locations || []), ...(state.trainers || []), ...(state.blockCoords || [])].forEach(x => { if (x.cfl_name) set.add(String(x.cfl_name).toUpperCase()); });
+ return [...set];
+ }
+ // spelling-tolerant CFL match: GHATTIYA / Ghatiya / "ghatiya cfl" all resolve to GHATIYA
+ const cflKey = v => String(v || '').toUpperCase().replace(/\bCFL\b|CENTER|CENTRE/g, '').replace(/[^A-Z]/g, '').replace(/(.)\1+/g, '$1');
+ function matchCfl(raw, list) {
+ const k = cflKey(raw); if (!k) return '';
+ return list.find(c => cflKey(c) === k) || list.find(c => { const a = cflKey(c); return k.length > 3 && a.length > 3 && (a.includes(k) || k.includes(a)); }) || '';
+ }
+ // one display name per CFL: GHATTIYA / Ghatiya / ghatiya cfl all become GHATIYA
+ function canonCfl(raw) { const t = String(raw || '').trim(); if (!t) return ''; return ALL_CFLS.find(c => cflKey(c) === cflKey(t)) || t.toUpperCase(); }
+ function resolvePlanCfl(raw) {
+ const u = state.currentUser, scope = u && u.scope_cfl ? String(u.scope_cfl).toUpperCase() : '';
+ const dflt = scope || state.selectedPlanCfls[0] || '';
+ if (!String(raw || '').trim()) return { cfl: dflt, issue: dflt ? '' : 'No CFL name in the file - choose a CFL above' };
+ const m = matchCfl(raw, [...new Set([...planCfls(), ...ALL_CFLS])]);   // match against every CFL so a wrong-CFL file gets a clear message
+ if (!m) return { cfl: '', issue: 'Unknown CFL "' + String(raw).trim() + '"' };
+ if (scope && m !== scope) return { cfl: m, issue: 'This file is for ' + m + ', not your CFL (' + scope + ')' };
+ return { cfl: m, issue: '' };
+ }
+
+ const state = {
+ lockDays: 7,
+ dash: { cfl: 'ALL', block: 'ALL', status: 'ALL', from: '', to: '', preset: '' },
+ currentUser: null,
+ csrfToken: '',
+ todayStr: new Date().toISOString().slice(0, 10),
+ loginTab: 'trainer',
+ trainerTab: 'today',
+ coordTab: 'dashboard',
+ selectedPlanCfls: ['INDORE'],
+ trainers: [],
+ blockCoords: [],
+ coordinators: [],
+ locations: [],
+ camps: [],
+ selectedCampIds: [],
+ pastWork: [],
+ stagingPlan: [],
+ pendingPhotoDataUri: null
+ };
+
+ let statusChartInstance = null;
+ let attendanceChartInstance = null;
+
+ function escHtml(v) {
+ return String(v ?? '')
+ .replace(/&/g, '&amp;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;')
+ .replace(/"/g, '&quot;')
+ .replace(/'/g, '&#39;');
+ }
+
+ function showToast(msg, type = 'success') {
+ const container = document.getElementById('toast-container');
+ const el = document.createElement('div');
+ const colors = type === 'error'
+ ? 'bg-rose-700 text-white'
+ : type === 'warning'
+ ? 'bg-amber-600 text-white'
+ : 'bg-slate-900 text-white';
+ el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium transition-opacity`;
+ el.textContent = msg;
+ container.appendChild(el);
+ setTimeout(() => {
+ el.classList.add('opacity-0');
+ setTimeout(() => el.remove(), 300);
+ }, type === 'error' || msg.length > 70 ? 7000 : 3000);
+ }
+
+ async function apiCall(action, payload = null, method = null) {
+ const httpMethod = method || (payload !== null ? 'POST' : 'GET');
+ const headers = { 'Accept': 'application/json' };
+ const bodyObj = payload !== null ? { ...payload } : {};
+ if (httpMethod === 'POST') {
+ headers['Content-Type'] = 'application/json';
+ if (state.csrfToken) {
+ headers['X-CSRF-Token'] = state.csrfToken;
+ bodyObj.csrf_token = state.csrfToken;
+ }
+ }
+ const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, {
+ method: httpMethod,
+ credentials: 'same-origin',
+ headers,
+ body: httpMethod === 'POST' ? JSON.stringify(bodyObj) : null,
+ });
+ const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
+ if (data.csrf_token) {
+ state.csrfToken = data.csrf_token;
+ }
+ if (!res.ok || !data.ok) {
+ throw new Error(data.error || `Request failed (${res.status})`);
+ }
+ return data;
+ }
+
+ function daysBetween(dateA, dateB) {
+ if (!dateA || !dateB) return 0;
+ const a = new Date(dateA.slice(0, 10) + 'T00:00:00');
+ const b = new Date(dateB.slice(0, 10) + 'T00:00:00');
+ return Math.round((b - a) / (1000 * 60 * 60 * 24));
+ }
+
+
+ function isFieldReporter(user) {
+ return !!user && (user.role === 'trainer' || user.role === 'block_coordinator');
+ }
+ function reporterRoleLabel(user) {
+ if (!user) return '';
+ return user.role === 'block_coordinator' ? 'Block Coordinator' : 'Trainer';
+ }
+
+ // The server decides: an unreported camp older than lock_days (7) is sent as 'Locked'. This mirrors it so both agree on the boundary.
+ function isCampLocked(camp) {
+ if (camp.status === 'Locked') return true;
+ if (camp.status !== 'Planned') return false;
+ if (Number(camp.reopened) === 1) return false;
+ return daysBetween(camp.camp_date, state.todayStr) > state.lockDays;
+ }
+ const isOpen = c => c.status === 'Planned' || c.status === 'Locked';   // not yet reported
+ const trainerLabel = c => c.trainer_name || c.trainer_id || 'CFL team';
+
+ function getEffectiveStatus(camp) {
+ return isCampLocked(camp) ? 'Locked' : camp.status;
+ }
+
+ function statusBadge(status) {
+ const map = {
+ 'Planned': 'bg-sky-50 text-sky-700 border-sky-200',
+ 'Done': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+ 'Cancelled': 'bg-rose-50 text-rose-700 border-rose-200',
+ 'Postponed': 'bg-amber-50 text-amber-700 border-amber-200',
+ 'Locked': 'bg-slate-200 text-slate-700 border-slate-300'
+ };
+ const cls = map[status] || map['Planned'];
+ return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${escHtml(status)}</span>`;
+ }
+
+ async function loadBootstrap() {
+ const data = await apiCall('bootstrap', null, 'GET');
+ state.currentUser = data.user;
+ if (data.today) state.todayStr = data.today;
+ state.camps = data.camps || [];
+ state.pastWork = data.past_work || [];
+ state.blockCoords = data.block_coordinators || data.blockCoords || [];
+ state.team = data.team || [];
+ state.teamAdmins = data.team_admins || [];
+ state.lockDays = Number(data.lock_days) || 7;
+ if (data.user.role === 'coordinator') {
+ state.trainers = data.trainers || [];
+ state.coordinators = data.coordinators || [];
+ state.locations = data.locations || [];
+ }
+ }
+
+ function renderApp() {
+ const loginView = document.getElementById('login-view');
+ const trainerView = document.getElementById('trainer-view');
+ const coordView = document.getElementById('coordinator-view');
+ const logoutBtn = document.getElementById('logout-btn');
+ const subtitle = document.getElementById('header-subtitle');
+ const profileBtn = document.getElementById('profile-btn');
+ profileBtn.classList.toggle('hidden', !state.currentUser);
+ profileBtn.classList.toggle('flex', !!state.currentUser);
+
+ if (!state.currentUser) {
+ loginView.classList.remove('hidden');
+ trainerView.classList.add('hidden');
+ coordView.classList.add('hidden');
+ logoutBtn.classList.add('hidden');
+ logoutBtn.classList.remove('flex');
+ subtitle.textContent = 'PriyaSakhi Mahila Sangh • Financial Literacy Camps';
+ } else if (isFieldReporter(state.currentUser)) {
+ loginView.classList.add('hidden');
+ trainerView.classList.remove('hidden');
+ coordView.classList.add('hidden');
+ logoutBtn.classList.remove('hidden');
+ logoutBtn.classList.add('flex');
+ const roleTitle = reporterRoleLabel(state.currentUser);
+ subtitle.textContent = `${roleTitle} Portal — ${state.currentUser.name}`;
+ renderTrainerView();
+ } else {
+ loginView.classList.add('hidden');
+ trainerView.classList.add('hidden');
+ coordView.classList.remove('hidden');
+ logoutBtn.classList.remove('hidden');
+ logoutBtn.classList.add('flex');
+ subtitle.textContent = `Admin Portal — ${state.currentUser.name} (${state.currentUser.login_id})`;
+ renderCoordinatorView();
+ }
+
+ if (window.lucide) lucide.createIcons();
+ }
+
+ 
+ document.getElementById('login-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const errEl = document.getElementById('login-error');
+ const btn = document.getElementById('login-submit-btn');
+ errEl.classList.add('hidden');
+ btn.disabled = true;
+
+ try {
+ await apiCall('login', {
+ role: 'auto',
+ identifier: document.getElementById('login-id').value.trim(),
+ pin: document.getElementById('login-pin').value.trim(),
+ mobile: document.getElementById('login-mobile').value.trim(),
+ });
+ await loadBootstrap();
+ document.getElementById('login-pin').value = '';
+ showToast('Signed in successfully');
+ renderApp();
+ } catch (err) {
+ errEl.textContent = err.message;
+ errEl.classList.remove('hidden');
+ } finally {
+ btn.disabled = false;
+ }
+ });
+
+ document.getElementById('logout-btn').addEventListener('click', async () => {
+ try {
+ await apiCall('logout', {}, 'POST');
+ } catch (e) {
+ // ignore
+ }
+ state.currentUser = null;
+ state.camps = [];
+ state.pastWork = [];
+ renderApp();
+ showToast('Signed out');
+ });
+
+ function renderTrainerView() {
+ const myId = state.currentUser.trainer_id || state.currentUser.block_coordinator_id || state.currentUser.id || state.currentUser.login_id;
+ const myCamps = state.camps;   // the server only sends camps of this user's own CFL
+ const roleTitle = reporterRoleLabel(state.currentUser);
+ document.getElementById('trainer-name-display').textContent = `${state.currentUser.name} (${roleTitle})`;
+ const blockPart = state.currentUser.block_name ? ` • ${state.currentUser.block_name}` : '';
+ document.getElementById('trainer-meta-display').textContent = `${myId} • ${state.currentUser.cfl_name}${blockPart}`;
+ document.getElementById('trainer-today-date').textContent = state.todayStr;
+
+ const todayCamps = myCamps.filter(c => c.camp_date === state.todayStr && c.status === 'Planned');
+ const weeklyCamps = myCamps.filter(c => {
+ if (c.status !== 'Planned') return false;
+ const diff = daysBetween(state.todayStr, c.camp_date);
+ return diff >= 1 && diff <= 7;
+ }).sort((a, b) => a.camp_date.localeCompare(b.camp_date));
+
+ const pendingCamps = myCamps.filter(c => {
+ if (c.status !== 'Planned') return false;
+ const diff = daysBetween(c.camp_date, state.todayStr);
+ return (diff > 0 && diff <= state.lockDays) || Number(c.reopened) === 1;
+ });
+
+ const completedOrLocked = myCamps.filter(c => c.status !== 'Planned' || isCampLocked(c));
+
+ pendingCamps.sort((a, b) => a.camp_date.localeCompare(b.camp_date));   // oldest first
+ renderTrainerSummary(myCamps, myId);
+ document.getElementById('count-today').textContent = todayCamps.length;
+ document.getElementById('count-pending').textContent = pendingCamps.length;
+ document.getElementById('count-completed').textContent = completedOrLocked.length;
+ document.getElementById('count-mywork').textContent = state.pastWork.length;
+
+ document.querySelectorAll('.trainer-tab-btn').forEach(btn => {
+ const active = btn.dataset.trainerTab === state.trainerTab;
+ btn.className = active
+ ? 'trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white shrink-0'
+ : 'trainer-tab-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 shrink-0';
+ });
+
+ const myWorkBar = document.getElementById('trainer-mywork-bar');
+ myWorkBar.classList.toggle('hidden', state.trainerTab !== 'mywork');
+ const container = document.getElementById('trainer-camps-list');
+
+ if (state.trainerTab === 'mywork') {
+ const yrFilter = document.getElementById('mywork-year-filter').value;
+ const filteredWork = state.pastWork.filter(p => yrFilter === 'ALL' || String(p.work_year) === yrFilter);
+ document.getElementById('mywork-total-camps').textContent = filteredWork.length;
+ document.getElementById('mywork-total-att').textContent = filteredWork.reduce((s, p) => s + Number(p.total_attendees || 0), 0);
+
+ if (filteredWork.length === 0) {
+ container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">No historical records for this filter.</div>`;
+ } else {
+ container.innerHTML = filteredWork.map(p => `
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1.5">
+ <div class="flex items-start justify-between gap-2">
+ <div>
+ <div class="text-[11px] font-semibold text-teal-700">${escHtml(p.camp_date)} &bull; ${escHtml(p.cfl_name)}</div>
+ <div class="text-sm font-bold text-slate-900">${escHtml(p.village_name)} (${escHtml(p.gp_name)})</div>
+ <div class="text-xs text-slate-500">${escHtml(p.block_name)} Block &bull; ${escHtml(p.district)}</div>
+ </div>
+ <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escHtml(p.work_year)}</span>
+ </div>
+ <div class="text-xs text-slate-600"><strong>Venue:</strong> ${escHtml(p.venue)} &bull; <strong>Topics:</strong> ${escHtml(p.topics)}</div>
+ <div class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-2.5 py-1.5">
+ Attendees: <strong>${Number(p.total_attendees || 0)}</strong> (M:${Number(p.male || 0)}, F:${Number(p.female || 0)}, O:${Number(p.others || 0)})
+ </div>
+ </div>
+ `).join('');
+ }
+ document.getElementById('trainer-weekly-section').classList.add('hidden');
+ return;
+ }
+
+ const list = state.trainerTab === 'today'
+ ? todayCamps
+ : state.trainerTab === 'pending'
+ ? pendingCamps
+ : completedOrLocked;
+
+ if (list.length === 0) {
+ const emptyMsg = state.trainerTab === 'today' ? ['No camps are planned for today.', 'Camps in the next 7 days are listed below.']
+ : state.trainerTab === 'pending' ? ['Nothing is waiting for a report.', 'Every camp from the last ' + state.lockDays + ' days has been reported.']
+ : ['No reported or locked camps yet.', 'Camps appear here once they are reported.'];
+ container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center"><div class="text-xs font-semibold text-slate-700">${emptyMsg[0]}</div><div class="text-[11px] text-slate-500 mt-1">${emptyMsg[1]}</div></div>`;
+ } else {
+ container.innerHTML = list.map(camp => {
+ const eff = getEffectiveStatus(camp);
+ const locked = eff === 'Locked';
+ const diff = daysBetween(camp.camp_date, state.todayStr);
+ const daysLeft = Math.max(0, state.lockDays - diff);
+ const windowBadge = camp.status === 'Planned' && !locked
+ ? (Number(camp.reopened) === 1
+ ? `<span class="text-[11px] text-teal-700 font-medium">Reopened by Admin</span>`
+ : diff === 0
+ ? `<span class="text-[11px] text-teal-700 font-medium">Scheduled Today</span>`
+ : daysLeft === 0
+ ? `<span class="text-[11px] text-rose-700 font-semibold">Last day to report</span>`
+ : `<span class="text-[11px] text-amber-700 font-medium">${daysLeft} day(s) left to report</span>`)
+ : '';
+
+ const overdueDays = (camp.status === 'Planned' || camp.status === 'Locked') ? diff : 0;
+ return `
+ <div class="bg-white rounded-2xl border ${overdueDays > 0 ? 'border-rose-300' : 'border-slate-200'} p-4 space-y-2.5">
+ <div class="flex items-start justify-between gap-2">
+ <div>
+ <div class="text-[11px] font-semibold text-teal-700">${escHtml(camp.camp_id)}</div>
+ <div class="text-sm font-bold text-slate-900">${escHtml(camp.village_name)} (${escHtml(camp.gp_name)})</div>
+ <div class="text-xs text-slate-500">${escHtml(camp.block_name)} Block &bull; ${escHtml(camp.district)}</div>
+ </div>
+ ${statusBadge(eff)}
+ </div>
+ <div class="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+ <span><strong>Date:</strong> ${escHtml(camp.camp_date)}</span>
+ <span><strong>Venue:</strong> ${escHtml(camp.venue)}</span>
+ ${camp.camp_type ? `<span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 font-semibold text-[10px]">${escHtml(camp.camp_type)}</span>` : ''}
+ </div>
+ ${overdueDays > 0 ? `<div class="text-[11px] font-semibold text-rose-600">Report pending &bull; ${overdueDays} day(s) overdue</div>` : ''}
+ <div class="text-[11px] text-slate-500">CFL: ${cflLink(camp.cfl_name)}</div>
+ ${camp.status === 'Done' ? `<div class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-2.5 py-1.5">Reported: <strong>${Number(camp.total_attendees || 0)}</strong> attendees (M:${Number(camp.male || 0)}, F:${Number(camp.female || 0)}, O:${Number(camp.others || 0)})${camp.reported_by_name ? `<br><span class="text-[11px]">by ${escHtml(camp.reported_by_name)}${camp.reported_by_id === myId ? ' (you)' : ''}</span>` : ''}</div>` : ''}
+ <div class="pt-1 flex items-center justify-between">
+ ${windowBadge || `<span class="text-[11px] text-slate-400">Logged</span>`}
+ ${locked
+ ? `<span class="text-[11px] font-semibold text-slate-500">Locked (&gt;7 days)</span>`
+ : (camp.status === 'Done' && camp.reported_by_id && camp.reported_by_id !== myId)
+ ? `<span class="text-[11px] font-semibold text-slate-500">Reported by ${escHtml(camp.reported_by_name || 'a colleague')}</span>`
+ : `<button type="button" data-open-camp="${escHtml(camp.camp_id)}" class="px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-xl transition">
+ ${camp.status === 'Planned' ? 'Report Camp' : 'View / Update'}
+ </button>`
+ }
+ </div>
+ </div>
+ `;
+ }).join('');
+ }
+
+ const weeklySection = document.getElementById('trainer-weekly-section');
+ const weeklyList = document.getElementById('trainer-weekly-list');
+ document.getElementById('weekly-count-badge').textContent = `${weeklyCamps.length} camp(s)`;
+ if (state.trainerTab === 'today') {
+ weeklySection.classList.remove('hidden');
+ weeklyList.innerHTML = weeklyCamps.length === 0
+ ? `<div class="bg-white rounded-xl border border-slate-200 p-4 text-center text-xs text-slate-500">No upcoming camps in the next 7 days.</div>`
+ : weeklyCamps.map(w => `
+ <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2">
+ <div>
+ <div class="text-[11px] font-semibold text-teal-700">${escHtml(w.camp_id)} &bull; ${escHtml(w.camp_date)}</div>
+ <div class="text-xs font-bold text-slate-900">${escHtml(w.village_name)} (${escHtml(w.gp_name)})</div>
+ <div class="text-[11px] text-slate-500">${escHtml(w.block_name)} &bull; ${escHtml(w.venue)}</div>
+ </div>
+ <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200 shrink-0">Upcoming</span>
+ </div>
+ `).join('');
+ } else {
+ weeklySection.classList.add('hidden');
+ }
+ }
+
+ document.querySelectorAll('.trainer-tab-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.trainerTab = btn.dataset.trainerTab;
+ renderTrainerView();
+ });
+ });
+
+ document.getElementById('mywork-year-filter').addEventListener('change', renderTrainerView);
+
+ function renderCoordinatorView() {
+ // CFL Admins can upload and publish the plan for their own CFL; past-work import is head-office only
+ const scoped = !!(state.currentUser && state.currentUser.scope_cfl);
+ const upTab = document.querySelector('[data-coord-tab="upload"]');
+ if (upTab) upTab.style.display = '';
+ if (scoped) state.selectedPlanCfls = [String(state.currentUser.scope_cfl).toUpperCase()];
+ const saBtn = document.getElementById('select-all-cfls-btn'); if (saBtn) saBtn.style.display = scoped ? 'none' : '';
+ const pwCard = document.getElementById('pastwork-card');
+ if (pwCard) pwCard.style.display = scoped ? 'none' : '';
+ document.querySelectorAll('.coord-tab-btn').forEach(btn => {
+ const active = btn.dataset.coordTab === state.coordTab;
+ btn.className = active
+ ? 'coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap tab-active'
+ : 'coord-tab-btn py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:text-slate-900';
+ });
+
+ ['dashboard', 'camps', 'upload', 'masters'].forEach(t => {
+ document.getElementById(`coord-tab-${t}`).classList.toggle('hidden', state.coordTab !== t);
+ });
+
+ if (state.coordTab === 'dashboard') renderDashboard();
+ if (state.coordTab === 'camps') renderCoordCampsTable();
+ if (state.coordTab === 'upload') { renderPlanCflPills(); updatePastWorkSummary(); }
+ if (state.coordTab === 'masters') renderMasters();
+ if (window.lucide) lucide.createIcons();
+ }
+
+ document.querySelectorAll('.coord-tab-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.coordTab = btn.dataset.coordTab;
+ renderCoordinatorView();
+ });
+ });
+
+ // ===== Management dashboard: one filter set drives the KPIs, charts, breakdown, CFL summary and the exports =====
+ const STATUS_FILTERS = {
+ ALL: 'All statuses', Done: 'Reported (Done)', Planned: 'Planned', Cancelled: 'Cancelled', Postponed: 'Postponed',
+ Locked: 'Locked (past the reporting window)', PENDING: 'Overdue & Locked (not reported)', DUE: 'Needs attention (due today or earlier, not reported)'
+ };
+ const day10 = c => (c.camp_date || '').slice(0, 10);
+ function dashMatch(c, f) {
+ const d = day10(c), t = state.todayStr;
+ if (f.cfl !== 'ALL' && canonCfl(c.cfl_name) !== f.cfl) return false;
+ if (f.block !== 'ALL' && (c.block_name || '') !== f.block) return false;
+ if (f.from && d < f.from) return false;
+ if (f.to && d > f.to) return false;
+ if (f.status === 'ALL') return true;
+ if (f.status === 'PENDING') return isOpen(c) && d < t;
+ if (f.status === 'DUE') return isOpen(c) && d <= t;
+ return getEffectiveStatus(c) === f.status;
+ }
+ function dashCamps() { return state.camps.filter(c => dashMatch(c, state.dash)); }
+ function dashFilterText() {
+ const f = state.dash, parts = [];
+ if (f.cfl !== 'ALL') parts.push('CFL: ' + f.cfl);
+ if (f.block !== 'ALL') parts.push('Block: ' + f.block);
+ if (f.status !== 'ALL') parts.push('Status: ' + (STATUS_FILTERS[f.status] || f.status));
+ if (f.from || f.to) parts.push('Dates: ' + (f.from || 'beginning') + ' to ' + (f.to || 'latest'));
+ return parts.length ? parts.join(' | ') : 'All camps (no filters applied)';
+ }
+ function dashStats(camps) {
+ const t = state.todayStr, done = camps.filter(c => c.status === 'Done');
+ const live = camps.filter(c => c.status !== 'Cancelled' && c.status !== 'Postponed');
+ const sum = k => done.reduce((s, c) => s + (Number(c[k]) || 0), 0);
+ const overdue = camps.filter(c => isOpen(c) && day10(c) < t).length;
+ const due = live.filter(c => day10(c) <= t).length;
+ return {
+ total: camps.length, planned: camps.filter(c => c.status === 'Planned').length, done: done.length, due,
+ pct: due ? Math.round(done.length * 100 / due) : null,
+ reach: sum('total_attendees'), m: sum('male'), f: sum('female'), o: sum('others'),
+ overdue, locked: camps.filter(c => c.status === 'Locked').length,
+ cfls: new Set(camps.map(c => c.cfl_name).filter(Boolean)).size
+ };
+ }
+ function emptyStateHtml(msg) {
+ return `<div class="col-span-full text-center py-6 text-xs text-slate-500"><div class="font-semibold text-slate-700">${escHtml(msg)}</div><div class="mt-1">${escHtml(dashFilterText())}</div><button type="button" data-exec-reset class="mt-2 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold text-slate-700">Reset filters</button></div>`;
+ }
+ function applyDashPreset(p) {
+ const f = state.dash, t = state.todayStr;
+ if (p === 'all') { Object.assign(f, { cfl: 'ALL', block: 'ALL', status: 'ALL', from: '', to: '', preset: '' }); return; }
+ f.preset = p; f.from = ''; f.to = ''; f.status = 'ALL';
+ if (p === 'month') { const y = +t.slice(0, 4), m = +t.slice(5, 7); f.from = t.slice(0, 8) + '01'; f.to = t.slice(0, 8) + String(new Date(y, m, 0).getDate()).padStart(2, '0'); }
+ if (p === 'overdue') f.status = 'PENDING';
+ if (p === 'attention') f.status = 'DUE';
+ }
+ function renderExecBar() {
+ const f = state.dash, cflSel = document.getElementById('exec-cfl'), blkSel = document.getElementById('exec-block'), stSel = document.getElementById('exec-status');
+ if (!cflSel) return;
+ const cfls = [...new Set(state.camps.map(c => canonCfl(c.cfl_name)).filter(Boolean))].sort();
+ if (f.cfl !== 'ALL' && !cfls.includes(f.cfl)) f.cfl = 'ALL';
+ const blocks = [...new Set(state.camps.filter(c => f.cfl === 'ALL' || canonCfl(c.cfl_name) === f.cfl).map(c => c.block_name).filter(Boolean))].sort();
+ if (f.block !== 'ALL' && !blocks.includes(f.block)) f.block = 'ALL';
+ cflSel.innerHTML = '<option value="ALL">All CFLs</option>' + cfls.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
+ blkSel.innerHTML = '<option value="ALL">All blocks</option>' + blocks.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
+ stSel.innerHTML = Object.entries(STATUS_FILTERS).map(([k, v]) => `<option value="${k}">${escHtml(v)}</option>`).join('');
+ cflSel.value = f.cfl; blkSel.value = f.block; stSel.value = f.status;
+ document.getElementById('exec-from').value = f.from; document.getElementById('exec-to').value = f.to;
+ document.querySelectorAll('[data-exec-preset]').forEach(b => b.classList.toggle('on', b.dataset.execPreset === f.preset));
+ const camps = dashCamps(), st = dashStats(camps);
+ document.getElementById('exec-filter-summary').textContent = dashFilterText() + ' \u2022 ' + camps.length + ' camp(s)';
+ const tile = (label, val, sub, extra = '', preset = '') => {
+ const tag = preset ? 'button' : 'div';
+ return `<${tag} ${preset ? `type="button" data-exec-preset="${preset}"` : ''} class="exec-tile ${extra}"><div class="text-[11px] font-medium text-slate-500">${escHtml(label)}</div><div class="text-2xl font-bold text-slate-900 mt-0.5">${val}</div><div class="text-[11px] text-slate-500 mt-0.5">${sub}</div></${tag}>`;
+ };
+ document.getElementById('kpi-cards').innerHTML =
+ tile('Total camps', st.total, `${st.planned} planned &bull; ${st.done} reported`) +
+ tile('Reported', st.pct === null ? '&mdash;' : st.pct + '%', `${st.done} of ${st.due} due`) +
+ tile('Total reach', st.reach, `M ${st.m} &bull; F ${st.f} &bull; O ${st.o}`) +
+ tile('Overdue / Locked', st.overdue, `${st.locked} locked &bull; ${st.overdue - st.locked} still open`, st.overdue ? 'bg-rose-50 border-rose-200' : '', 'overdue') +
+ tile('Active CFLs', st.cfls, 'with camps in this view');
+ const ec = document.getElementById('export-count'); if (ec) ec.textContent = camps.length + ' camp(s) will be exported';
+ }
+ document.addEventListener('change', e => {
+ const id = e.target.id, f = state.dash;
+ if (!['exec-cfl', 'exec-block', 'exec-status', 'exec-from', 'exec-to'].includes(id)) return;
+ if (id === 'exec-cfl') { f.cfl = e.target.value; f.block = 'ALL'; }
+ if (id === 'exec-block') f.block = e.target.value;
+ if (id === 'exec-status') f.status = e.target.value;
+ if (id === 'exec-from') f.from = e.target.value;
+ if (id === 'exec-to') f.to = e.target.value;
+ f.preset = '';
+ renderDashboard();
+ });
+ document.addEventListener('click', e => {
+ const pr = e.target.closest('[data-exec-preset]');
+ if (pr) { applyDashPreset(pr.dataset.execPreset); renderDashboard(); return; }
+ if (e.target.closest('#exec-reset') || e.target.closest('[data-exec-reset]')) { applyDashPreset('all'); renderDashboard(); }
+ });
+
+ function renderDashboard() {
+ renderActionCentre();
+ renderExecBar();
+ const camps = dashCamps();
+ const counts = { Done: 0, Planned: 0, Cancelled: 0, Postponed: 0, Locked: 0 };
+ camps.forEach(c => { const e = getEffectiveStatus(c); if (e in counts) counts[e]++; });
+ if (statusChartInstance) statusChartInstance.destroy();
+ statusChartInstance = new Chart(document.getElementById('statusChart'), {
+ type: 'doughnut',
+ data: { labels: Object.keys(counts), datasets: [{ data: Object.values(counts), backgroundColor: ['#059669', '#0284c7', '#e11d48', '#d97706', '#64748b'] }] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
+ });
+ const st = dashStats(camps);
+ if (attendanceChartInstance) attendanceChartInstance.destroy();
+ attendanceChartInstance = new Chart(document.getElementById('attendanceChart'), {
+ type: 'bar',
+ data: { labels: ['Male (M)', 'Female (F)', 'Others'], datasets: [{ label: 'Attendees', data: [st.m, st.f, st.o], backgroundColor: ['#0f766e', '#14b8a6', '#6366f1'], borderRadius: 8 }] },
+ options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+ });
+ renderDashboardBreakdown(camps);
+ renderDashboardCflSummary(camps);
+ }
+
+ // one card per trainer + CFL (camps with no trainer are grouped as "CFL team")
+ function renderDashboardBreakdown(camps) {
+ const container = document.getElementById('dashboard-trainer-breakdown');
+ if (!camps.length) { container.innerHTML = emptyStateHtml('No camps match these filters.'); return; }
+ const g = {}, t = state.todayStr;
+ camps.forEach(c => {
+ const key = canonCfl(c.cfl_name) || 'UNASSIGNED';
+ const x = g[key] = g[key] || { who: key, cfl: '', total: 0, done: 0, planned: 0, pending: 0, att: 0 };
+ x.total++;
+ if (c.status === 'Done') { x.done++; x.att += Number(c.total_attendees || 0); }
+ else if (isOpen(c)) { if (day10(c) < t) x.pending++; else x.planned++; }
+ });
+ const chip = (n, label, cls) => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${cls}">${n} ${label}</span>`;
+ container.innerHTML = Object.values(g).sort((a, b) => b.pending - a.pending || a.cfl.localeCompare(b.cfl) || a.who.localeCompare(b.who)).map(x => `
+ <div class="p-3 rounded-xl border ${x.pending ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/70'} space-y-1.5">
+ <div class="flex items-start justify-between gap-2">
+ <div class="min-w-0"><div class="text-xs font-bold truncate">${cflLink(x.who)}</div><div class="text-[11px] text-slate-500">${x.total} camp${x.total === 1 ? '' : 's'}</div></div>
+ <div class="text-right shrink-0"><div class="text-sm font-bold text-teal-800">${x.att}</div><div class="text-[10px] text-slate-400">reach</div></div>
+ </div>
+ <div class="flex flex-wrap gap-1">${chip(x.done, 'done', 'bg-emerald-100 text-emerald-800')}${chip(x.planned, 'planned', 'bg-sky-100 text-sky-800')}${chip(x.pending, 'overdue/locked', x.pending ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-500')}</div>
+ </div>`).join('');
+ }
+
+ function renderDashboardCflSummary(camps) {
+ const el = document.getElementById('dashboard-cfl-summary');
+ if (!el) return;
+ const t = state.todayStr, by = {};
+ camps.forEach(c => {
+ const k = canonCfl(c.cfl_name) || 'UNASSIGNED';
+ const x = by[k] = by[k] || { cfl: k, due: 0, done: 0, pending: 0, att: 0 };
+ if (c.status !== 'Cancelled' && c.status !== 'Postponed' && day10(c) <= t) x.due++;
+ if (c.status === 'Done') { x.done++; x.att += Number(c.total_attendees || 0); }
+ if (isOpen(c) && day10(c) < t) x.pending++;
+ });
+ const rows = Object.values(by).sort((a, b) => a.cfl.localeCompare(b.cfl));
+ if (!rows.length) { el.innerHTML = emptyStateHtml('No camps match these filters.'); return; }
+ el.innerHTML = rows.map(r => {
+ const pct = r.due ? Math.round(r.done * 100 / r.due) : 0;
+ return `<div class="py-2.5 space-y-1">
+ <div class="flex items-center justify-between gap-3"><div class="font-bold truncate">${cflLink(r.cfl)}</div><div class="text-right shrink-0"><span class="font-bold text-teal-800">${r.att}</span> <span class="text-[10px] text-slate-400">reach</span></div></div>
+ <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-teal-600" style="width:${pct}%"></div></div>
+ <div class="text-[11px] text-slate-500">${r.done}/${r.due} reported (${pct}%)${r.pending ? ` &bull; <span class="text-rose-600 font-semibold">${r.pending} overdue</span>` : ''}</div>
+ </div>`;
+ }).join('');
+ }
+
+ function populateCampFilterDropdowns() {
+ const cflSel = document.getElementById('camp-cfl-filter');
+ const blkSel = document.getElementById('camp-block-filter');
+ if (!cflSel || !blkSel) return;
+ const curCfl = cflSel.value;
+ const curBlk = blkSel.value;
+ const cfls = [...new Set(state.camps.map(c => canonCfl(c.cfl_name)).filter(Boolean))].sort();
+ const blocks = [...new Set(state.camps.map(c => (c.block_name || '').trim()).filter(Boolean))].sort();
+ cflSel.innerHTML = `<option value="ALL">All CFL Centers</option>` + cfls.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
+ blkSel.innerHTML = `<option value="ALL">All Blocks</option>` + blocks.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
+ if (cfls.includes(curCfl)) cflSel.value = curCfl;
+ if (blocks.includes(curBlk)) blkSel.value = curBlk;
+ }
+
+ function getFilteredCoordCamps() {
+ const q = document.getElementById('camp-search').value.trim().toLowerCase();
+ const cflF = document.getElementById('camp-cfl-filter').value;
+ const blkF = document.getElementById('camp-block-filter').value;
+ const sf = document.getElementById('camp-status-filter').value;
+ const dFrom = document.getElementById('camp-date-from').value;
+ const dTo = document.getElementById('camp-date-to').value;
+
+ return state.camps.filter(c => {
+ const eff = getEffectiveStatus(c);
+ const tName = ((c.trainer_name || c.trainer_id || 'cfl team') + ' ' + (c.reported_by_name || '')).toLowerCase();
+ const matchQ = !q
+ || (c.camp_id || '').toLowerCase().includes(q)
+ || (c.village_name || '').toLowerCase().includes(q)
+ || (c.block_name || '').toLowerCase().includes(q)
+ || tName.includes(q)
+ || (c.district || '').toLowerCase().includes(q);
+ const matchCfl = cflF === 'ALL' || canonCfl(c.cfl_name) === cflF;
+ const matchBlk = blkF === 'ALL' || (c.block_name || '') === blkF;
+ const matchS = sf === 'ALL' || eff === sf;
+ const cDate = (c.camp_date || '').slice(0, 10);
+ const matchFrom = !dFrom || (cDate && cDate >= dFrom);
+ const matchTo = !dTo || (cDate && cDate <= dTo);
+ return matchQ && matchCfl && matchBlk && matchS && matchFrom && matchTo;
+ });
+ }
+
+ function campsFilterText() {
+ const v = id => (document.getElementById(id) || {}).value || '';
+ const parts = [];
+ if (v('camp-search').trim()) parts.push('Search: "' + v('camp-search').trim() + '"');
+ if (v('camp-cfl-filter') && v('camp-cfl-filter') !== 'ALL') parts.push('CFL: ' + v('camp-cfl-filter'));
+ if (v('camp-block-filter') && v('camp-block-filter') !== 'ALL') parts.push('Block: ' + v('camp-block-filter'));
+ if (v('camp-status-filter') && v('camp-status-filter') !== 'ALL') parts.push('Status: ' + v('camp-status-filter'));
+ if (v('camp-date-from') || v('camp-date-to')) parts.push('Dates: ' + (v('camp-date-from') || 'beginning') + ' to ' + (v('camp-date-to') || 'latest'));
+ return parts.length ? parts.join(' | ') : 'No filters are applied - there are no camps yet.';
+ }
+ document.addEventListener('click', e => { if (e.target.closest('[data-reset-camp-filters]')) document.getElementById('reset-camp-filters-btn').click(); });
+
+ function updateBulkBar() {
+ const bar = document.getElementById('bulk-camp-actions-bar');
+ const cntEl = document.getElementById('selected-camps-count');
+ if (!bar || !cntEl) return;
+ const cnt = state.selectedCampIds.length;
+ cntEl.textContent = `${cnt} camp(s) selected`;
+ bar.classList.toggle('hidden', cnt === 0);
+ }
+
+ function renderCoordCampsTable() {
+ populateCampFilterDropdowns();
+ const filtered = getFilteredCoordCamps();
+ const tbody = document.getElementById('coord-camps-tbody');
+ if (filtered.length === 0) {
+ tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500"><div class="font-semibold text-slate-700">No camps match these filters.</div><div class="text-[11px] mt-1">${escHtml(campsFilterText())}</div><button type="button" data-reset-camp-filters class="mt-2 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold text-slate-700">Reset filters</button></td></tr>`;
+ updateBulkBar();
+ return;
+ }
+
+ const allChecked = filtered.every(c => state.selectedCampIds.includes(c.camp_id));
+ const selectAllCb = document.getElementById('select-all-camps-cb');
+ if (selectAllCb) selectAllCb.checked = allChecked;
+
+ tbody.innerHTML = filtered.map(c => {
+ const eff = getEffectiveStatus(c);
+ const checked = state.selectedCampIds.includes(c.camp_id);
+ return `
+ <tr class="hover:bg-slate-50 ${checked ? 'bg-teal-50/40' : ''}">
+ <td class="py-3 px-3"><input type="checkbox" data-select-camp="${escHtml(c.camp_id)}" class="camp-row-cb rounded border-slate-300 text-teal-700" ${checked ? 'checked' : ''} /></td>
+ <td class="py-3 px-3 font-semibold text-teal-800 whitespace-nowrap">${escHtml(c.camp_id)}</td>
+ <td class="py-3 px-3 whitespace-nowrap">${escHtml(c.camp_date)}</td>
+ <td class="py-3 px-3">
+ <div class="font-medium text-slate-900">${escHtml(c.village_name)} (${escHtml(c.gp_name)})</div>
+ <div class="text-[11px] text-slate-500">${escHtml(c.district)} &bull; ${escHtml(c.cfl_name)} &bull; ${escHtml(c.block_name)}</div>
+ </td>
+ <td class="py-3 px-3 whitespace-nowrap">${cflLink(c.cfl_name)}</td>
+ <td class="py-3 px-3 whitespace-nowrap">${statusBadge(eff)}${c.photo_path ? ` <a href="${escHtml(c.photo_path)}" target="_blank" rel="noopener" class="text-[11px] text-teal-700 underline">Photo</a>` : ''}${c.reopened_by ? `<div class="text-[10px] text-slate-500">reopened by ${escHtml(c.reopened_by)}</div>` : ''}</td>
+ <td class="py-3 px-3 whitespace-nowrap">${c.status === 'Done' ? `<strong>${Number(c.total_attendees || 0)}</strong> (${Number(c.male || 0)}M/${Number(c.female || 0)}F/${Number(c.others || 0)}O)` : '—'}</td>
+ <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
+ ${eff === 'Locked' ? `<button type="button" data-reopen-camp="${escHtml(c.camp_id)}" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold hover:bg-amber-200">Reopen</button>` : ''}
+ <button type="button" data-open-camp="${escHtml(c.camp_id)}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-100">Review / Edit</button>
+ </td>
+ </tr>
+ `;
+ }).join('');
+ updateBulkBar();
+ }
+
+ ['camp-search', 'camp-cfl-filter', 'camp-block-filter', 'camp-status-filter', 'camp-date-from', 'camp-date-to'].forEach(id => {
+ document.getElementById(id).addEventListener('input', renderCoordCampsTable);
+ document.getElementById(id).addEventListener('change', renderCoordCampsTable);
+ });
+
+ document.getElementById('quick-locked-filter-btn').addEventListener('click', () => {
+ document.getElementById('camp-status-filter').value = 'Locked';
+ renderCoordCampsTable();
+ });
+
+ document.getElementById('reset-camp-filters-btn').addEventListener('click', () => {
+ document.getElementById('camp-search').value = '';
+ document.getElementById('camp-cfl-filter').value = 'ALL';
+ document.getElementById('camp-block-filter').value = 'ALL';
+ document.getElementById('camp-status-filter').value = 'ALL';
+ document.getElementById('camp-date-from').value = '';
+ document.getElementById('camp-date-to').value = '';
+ renderCoordCampsTable();
+ });
+
+ document.getElementById('select-all-camps-cb').addEventListener('change', (e) => {
+ const visibleIds = getFilteredCoordCamps().map(c => c.camp_id);
+ if (e.target.checked) {
+ state.selectedCampIds = [...new Set([...state.selectedCampIds, ...visibleIds])];
+ } else {
+ state.selectedCampIds = state.selectedCampIds.filter(id => !visibleIds.includes(id));
+ }
+ renderCoordCampsTable();
+ });
+
+ document.getElementById('select-visible-locked-btn').addEventListener('click', () => {
+ const lockedIds = getFilteredCoordCamps().filter(c => getEffectiveStatus(c) === 'Locked').map(c => c.camp_id);
+ state.selectedCampIds = [...new Set([...state.selectedCampIds, ...lockedIds])];
+ renderCoordCampsTable();
+ });
+
+ document.getElementById('clear-camp-selection-btn').addEventListener('click', () => {
+ state.selectedCampIds = [];
+ renderCoordCampsTable();
+ });
+
+ document.getElementById('bulk-reopen-btn').addEventListener('click', async () => {
+ if (!state.selectedCampIds.length) return;
+ if (!(await uiConfirm(`Reopen ${state.selectedCampIds.length} selected camp(s) so they can be reported again?`, { title: 'Reopen camps', confirmText: 'Reopen' }))) return;
+ let reopenedCount = 0;
+ for (const campId of [...state.selectedCampIds]) {
+ try {
+ await apiCall('reopen_camp', { camp_id: campId });
+ reopenedCount++;
+ } catch (err) {
+ // continue remaining
+ }
+ }
+ state.selectedCampIds = [];
+ await loadBootstrap();
+ renderCoordCampsTable();
+ showToast(`Reopened ${reopenedCount} camp(s)`);
+ });
+
+ document.addEventListener('change', (e) => {
+ const cb = e.target.closest('[data-select-camp]');
+ if (!cb) return;
+ const cid = cb.dataset.selectCamp;
+ if (cb.checked) {
+ if (!state.selectedCampIds.includes(cid)) state.selectedCampIds.push(cid);
+ } else {
+ state.selectedCampIds = state.selectedCampIds.filter(id => id !== cid);
+ }
+ updateBulkBar();
+ });
+
+ function openCampModal(campId) {
+ const camp = state.camps.find(c => c.camp_id === campId);
+ if (!camp) return;
+ state.pendingPhotoDataUri = null;
+
+ const isCoord = state.currentUser.role === 'coordinator';
+ document.getElementById('modal-camp-id').value = camp.camp_id;
+ document.getElementById('modal-title').textContent = isCoord ? `Review & Edit ${camp.camp_id}` : `Report Camp ${camp.camp_id}`;
+ document.getElementById('modal-subtitle').textContent = `${camp.village_name}, ${camp.block_name}, ${camp.district} • ${camp.cfl_name}`;
+ const ctx = campContextHtml(camp), ctxEl = document.getElementById('modal-context');
+ ctxEl.innerHTML = ctx; ctxEl.classList.toggle('hidden', !ctx);
+
+ const statusSel = document.getElementById('modal-status');
+ statusSel.innerHTML = isCoord
+ ? `<option value="Done">Done</option><option value="Cancelled">Cancelled</option><option value="Postponed">Postponed</option><option value="Planned">Planned</option>`
+ : `<option value="Done">Done</option><option value="Cancelled">Cancelled</option><option value="Postponed">Postponed</option>`;
+ statusSel.value = camp.status === 'Planned' && !isCoord ? 'Done' : camp.status;
+
+ document.getElementById('modal-date').value = (camp.camp_date || '').slice(0, 10);
+ document.getElementById('modal-date-wrap').classList.toggle('hidden', !isCoord && camp.status === 'Planned');
+
+ const coordFields = document.getElementById('modal-coord-fields');
+ coordFields.classList.toggle('hidden', !isCoord);
+ if (isCoord) {
+ const trSel = document.getElementById('modal-trainer');
+ trSel.innerHTML = '<option value="">No trainer - the CFL team reports it</option>' + state.trainers.filter(t => String(t.cfl_name || '').toUpperCase() === String(camp.cfl_name || '').toUpperCase()).map(t => `<option value="${escHtml(t.trainer_id)}">${escHtml(t.name)}${Number(t.is_active) === 0 ? ' (inactive)' : ''}</option>`).join('');
+ trSel.value = camp.trainer_id || '';
+ }
+
+ const mVal = Number(camp.male || 0);
+ const fVal = Number(camp.female || 0);
+ const oVal = Number(camp.others || 0);
+ document.getElementById('modal-m').value = mVal;
+ document.getElementById('modal-f').value = fVal;
+ document.getElementById('modal-others').value = oVal;
+ document.getElementById('modal-total').value = mVal + fVal + oVal;
+ document.getElementById('modal-venue').value = camp.venue || '';
+ document.getElementById('modal-touchpoint').value = camp.touchpoint || 'One to One & Group Meetings';
+
+ const selectedTopics = String(camp.topics || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+ document.getElementById('modal-topics-grid').innerHTML = TOPIC_TAGS.map(t => {
+ const checked = selectedTopics.some(st => st.includes(t.toLowerCase()));
+ return `<label class="flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer">
+ <input type="checkbox" name="modal-topic-cb" value="${escHtml(t)}" ${checked ? 'checked' : ''} class="rounded border-slate-300 text-teal-700" />
+ <span>${escHtml(t)}</span>
+ </label>`;
+ }).join('');
+
+ document.getElementById('modal-methods').value = camp.methods || 'Case Studies';
+ document.getElementById('modal-other-topics').value = camp.other_topics || '';
+ populateCoTrainers(camp);
+ document.getElementById('modal-photo-input').value = '';
+ document.getElementById('modal-photo-gallery').value = '';
+
+ const previewWrap = document.getElementById('modal-photo-preview-wrap');
+ const previewImg = document.getElementById('modal-photo-preview');
+ if (camp.photo_path) {
+ previewImg.src = camp.photo_path;
+ previewImg.title = 'Click to open the full photo';
+ previewImg.style.cursor = 'zoom-in';
+ previewImg.onclick = () => window.open(camp.photo_path, '_blank', 'noopener');
+ previewWrap.classList.remove('hidden');
+ } else {
+ previewImg.src = '';
+ previewWrap.classList.add('hidden');
+ }
+
+ restoreDraft(camp);
+ toggleModalSections();
+ document.getElementById('camp-modal').classList.remove('hidden');
+ }
+
+ const ROLE_LABELS = { trainer: 'Trainer', block_coordinator: 'Block Coordinator', cfl_admin: 'CFL Admin', admin: 'Head Office' };
+ function fmtDT(iso) { try { return iso ? new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : ''; } catch (e) { return ''; } }
+ function campContextHtml(camp) {
+ const bits = [], co = coTrainers(camp);
+ bits.push('CFL: ' + cflLink(camp.cfl_name));
+ 
+ if (camp.status === 'Done' && camp.reported_by_name) bits.push(`Reported by <strong>${escHtml(camp.reported_by_name)}</strong>${camp.reported_by_role ? ' (' + escHtml(ROLE_LABELS[camp.reported_by_role] || camp.reported_by_role) + ')' : ''}${camp.submitted_at ? ' on ' + escHtml(fmtDT(camp.submitted_at)) : ''}`);
+ if (camp.reopened_by) bits.push(`Reopened by <strong>${escHtml(camp.reopened_by)}</strong>${camp.reopened_at ? ' on ' + escHtml(fmtDT(camp.reopened_at)) : ''}`);
+ return bits.map(b => `<div>${b}</div>`).join('');
+ }
+ function toggleModalSections() {
+ const st = document.getElementById('modal-status').value;
+ const hideDetails = st === 'Cancelled' || st === 'Postponed';
+ document.getElementById('modal-attendance-section').classList.toggle('hidden', hideDetails);
+ document.getElementById('modal-photo-section').classList.toggle('hidden', hideDetails);
+ }
+
+ document.getElementById('modal-status').addEventListener('change', toggleModalSections);
+
+ document.addEventListener('click', (e) => {
+ const chip = e.target.closest('[data-venue-chip]');
+ if (chip) {
+ document.getElementById('modal-venue').value = chip.dataset.venueChip;
+ }
+ });
+
+ document.querySelectorAll('.att-input').forEach(inp => {
+ inp.addEventListener('input', () => {
+ const m = Math.max(0, parseInt(document.getElementById('modal-m').value || '0', 10));
+ const f = Math.max(0, parseInt(document.getElementById('modal-f').value || '0', 10));
+ const o = Math.max(0, parseInt(document.getElementById('modal-others').value || '0', 10));
+ document.getElementById('modal-total').value = m + f + o;
+ });
+ });
+
+ function setPhotoFromFile(file) {
+ if (!file) return;
+ if (!file.type || !file.type.startsWith('image/')) { showToast('Please choose a photo', 'error'); return; }
+ const url = URL.createObjectURL(file);
+ const img = new Image();
+ img.onload = () => {
+ const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+ const c = document.createElement('canvas');
+ c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+ c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+ const data = c.toDataURL('image/jpeg', 0.82);
+ URL.revokeObjectURL(url);
+ state.pendingPhotoDataUri = data;
+ document.getElementById('modal-photo-preview').src = data;
+ document.getElementById('modal-photo-preview-wrap').classList.remove('hidden');
+ };
+ img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not read this photo. Please try another.', 'error'); };
+ img.src = url;
+ }
+ document.getElementById('photo-camera-btn').addEventListener('click', () => document.getElementById('modal-photo-input').click());
+ document.getElementById('photo-gallery-btn').addEventListener('click', () => document.getElementById('modal-photo-gallery').click());
+ ['modal-photo-input', 'modal-photo-gallery'].forEach(id => {
+ document.getElementById(id).addEventListener('change', (e) => { setPhotoFromFile(e.target.files[0]); e.target.value = ''; });
+ });
+
+ function closeCampModal() {
+ state.pendingPhotoDataUri = null;
+ document.getElementById('camp-modal').classList.add('hidden');
+ }
+ document.getElementById('close-camp-modal').addEventListener('click', closeCampModal);
+ document.getElementById('cancel-camp-modal').addEventListener('click', closeCampModal);
+
+ document.getElementById('camp-modal-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const btn = document.getElementById('save-camp-modal-btn');
+ btn.disabled = true;
+
+ try {
+ const campId = document.getElementById('modal-camp-id').value;
+ const checkedTopics = [...document.querySelectorAll('input[name="modal-topic-cb"]:checked')].map(el => el.value);
+ const payload = {
+ camp_id: campId,
+ status: document.getElementById('modal-status').value,
+ camp_date: document.getElementById('modal-date').value,
+ trainer_id: document.getElementById('modal-trainer').value,
+ male: parseInt(document.getElementById('modal-m').value || '0', 10),
+ female: parseInt(document.getElementById('modal-f').value || '0', 10),
+ others: parseInt(document.getElementById('modal-others').value || '0', 10),
+ venue: document.getElementById('modal-venue').value.trim(),
+ touchpoint: document.getElementById('modal-touchpoint').value,
+ topics: checkedTopics.join(', '),
+ methods: document.getElementById('modal-methods').value,
+ other_topics: document.getElementById('modal-other-topics').value.trim(),
+ photo: state.pendingPhotoDataUri,
+ co_trainers: [...document.querySelectorAll('input[name="modal-co-cb"]:checked')].map(el => el.value),
+ };
+
+ await apiCall('submit_camp', payload);
+ await loadBootstrap();
+ closeCampModal();
+ clearDraft(campId);
+ showToast(`Saved ${campId} to database`);
+ renderApp();
+ } catch (err) {
+ showToast(navigator.onLine === false || /Failed to fetch|NetworkError/i.test(err.message) ? 'No internet. Your entries are saved as a draft on this phone - tap Save again when you are connected.' : err.message, 'error');
+ } finally {
+ btn.disabled = false;
+ }
+ });
+
+ document.addEventListener('click', async (e) => {
+ const openBtn = e.target.closest('[data-open-camp]');
+ if (openBtn) {
+ openCampModal(openBtn.dataset.openCamp);
+ return;
+ }
+ const reopenBtn = e.target.closest('[data-reopen-camp]');
+ if (reopenBtn) {
+ try {
+ await apiCall('reopen_camp', { camp_id: reopenBtn.dataset.reopenCamp });
+ await loadBootstrap();
+ showToast('Camp reopened for trainer reporting');
+ renderCoordCampsTable();
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ return;
+ }
+ const toggleTrnBtn = e.target.closest('[data-toggle-trainer]');
+ if (toggleTrnBtn) {
+ const tid = toggleTrnBtn.dataset.toggleTrainer;
+ const nextActive = Number(toggleTrnBtn.dataset.nextActive) === 1 ? 1 : 0;
+ const tname = toggleTrnBtn.dataset.trainerName || tid;
+ const promptMsg = nextActive === 0
+ ? `Deactivate ${tname} (${tid})? They will no longer be able to log in, while past camps and reports stay preserved.`
+ : `Reactivate ${tname} (${tid}) so they can log in again?`;
+ if (!(await uiConfirm(promptMsg, { title: nextActive === 0 ? 'Deactivate account' : 'Reactivate account', confirmText: nextActive === 0 ? 'Deactivate' : 'Reactivate', danger: nextActive === 0 }))) return;
+ try {
+ await apiCall('set_trainer_active', { trainer_id: tid, is_active: nextActive });
+ await loadBootstrap();
+ renderMasters();
+ showToast(nextActive === 0 ? `Deactivated ${tname} (${tid})` : `Reactivated ${tname} (${tid})`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ return;
+ }
+ const editMobileBtn = e.target.closest('[data-edit-mobile]');
+ if (editMobileBtn) {
+ const tid = editMobileBtn.dataset.editMobile;
+ const tname = editMobileBtn.dataset.trainerName || tid;
+ const curMob = editMobileBtn.dataset.currentMobile || '';
+ const mv = await uiForm({
+ title: 'Change mobile number', message: `${tname} (${tid})`, submitText: 'Save number',
+ fields: [{ name: 'mobile', label: '10-digit mobile number', value: curMob, type: 'tel', inputmode: 'numeric', maxlength: 14 }],
+ validate: v => norm10(v.mobile).length === 10 ? '' : 'Enter a valid 10-digit mobile number.'
+ });
+ if (!mv) return;
+ const digits = norm10(mv.mobile);
+ try {
+ await apiCall('update_trainer_mobile', { trainer_id: tid, mobile_number: digits });
+ await loadBootstrap();
+ renderMasters();
+ showToast(`Updated mobile number for ${tname}`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ return;
+ }
+ const resetPinBtn = e.target.closest('[data-reset-pin]');
+ if (resetPinBtn) {
+ const tid = resetPinBtn.dataset.resetPin;
+ const tname = resetPinBtn.dataset.trainerName || tid;
+ const pv = await uiForm({
+ title: 'Reset PIN', message: `${tname} (${tid})`, submitText: 'Set new PIN',
+ fields: [{ name: 'pin', label: 'New 4-digit PIN', type: 'text', inputmode: 'numeric', maxlength: 4, help: 'Share it with the person privately. They can change it from My Profile.' }],
+ validate: v => /^\d{4}$/.test(v.pin) ? '' : 'The PIN must be exactly 4 digits.'
+ });
+ if (!pv) return;
+ const newPin = pv.pin;
+ try {
+ await apiCall('reset_trainer_pin', { trainer_id: tid, pin: newPin.trim() });
+ showToast(`Updated PIN for ${tname}`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ }
+ });
+
+ document.getElementById('open-add-camp-btn').addEventListener('click', () => {
+ const locSel = document.getElementById('add-camp-location');
+ locSel.innerHTML = state.locations.map((l, i) => `<option value="${i}">${escHtml(l.village_name)} (${escHtml(l.block_name)}, ${escHtml(l.district)}) — ${escHtml(l.cfl_name)}</option>`).join('');
+ fillAddCampTrainers();
+ document.getElementById('add-camp-date').value = state.todayStr;
+ document.getElementById('add-camp-modal').classList.remove('hidden');
+ });
+
+ function fillAddCampTrainers() {
+ const loc = state.locations[parseInt(document.getElementById('add-camp-location').value, 10)] || {};
+ const cfl = String(loc.cfl_name || '').toUpperCase();
+ const list = state.trainers.filter(t => String(t.cfl_name || '').toUpperCase() === cfl && Number(t.is_active) !== 0);
+ document.getElementById('add-camp-trainer').innerHTML = '<option value="">No trainer - the CFL team reports it</option>' + list.map(t => `<option value="${escHtml(t.trainer_id)}">${escHtml(t.name)}</option>`).join('');
+ }
+ document.getElementById('add-camp-location').addEventListener('change', fillAddCampTrainers);
+
+ function closeAddCampModal() {
+ document.getElementById('add-camp-modal').classList.add('hidden');
+ }
+ document.getElementById('close-add-camp-modal').addEventListener('click', closeAddCampModal);
+ document.getElementById('cancel-add-camp').addEventListener('click', closeAddCampModal);
+
+ document.getElementById('add-camp-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ try {
+ const loc = state.locations[parseInt(document.getElementById('add-camp-location').value, 10)] || {};
+ const trId = document.getElementById('add-camp-trainer').value;
+ const res = await apiCall('add_camp', {
+ district: loc.district || '',
+ cfl_name: loc.cfl_name || '',
+ block_name: loc.block_name || '',
+ village_name: loc.village_name || '',
+ gp_name: loc.gp_name || '',
+ venue: document.getElementById('add-camp-venue').value.trim(),
+ camp_date: document.getElementById('add-camp-date').value,
+ trainer_id: trId,
+ });
+ await loadBootstrap();
+ closeAddCampModal();
+ showToast(`Created ${res.camp_id}`);
+ renderCoordCampsTable();
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ });
+
+ function renderPlanCflPills() {
+ const wrap = document.getElementById('plan-cfl-pills');
+ if (!wrap) return;
+ document.getElementById('plan-cfl-counter').textContent = `${state.selectedPlanCfls.length} CFL(s) selected`;
+ wrap.innerHTML = planCfls().map(cfl => {
+ const active = state.selectedPlanCfls.includes(cfl);
+ return `<button type="button" data-plan-cfl="${escHtml(cfl)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+ active ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-300 hover:border-teal-500'
+ }">${escHtml(cfl)}</button>`;
+ }).join('');
+ }
+
+ document.getElementById('select-all-cfls-btn').addEventListener('click', () => {
+ state.selectedPlanCfls = state.selectedPlanCfls.length === planCfls().length ? [] : [...planCfls()];
+ renderPlanCflPills();
+ });
+
+ document.addEventListener('click', (e) => {
+ const cflBtn = e.target.closest('[data-plan-cfl]');
+ if (!cflBtn) return;
+ const cfl = cflBtn.dataset.planCfl;
+ if (state.selectedPlanCfls.includes(cfl)) {
+ state.selectedPlanCfls = state.selectedPlanCfls.filter(x => x !== cfl);
+ } else {
+ state.selectedPlanCfls.push(cfl);
+ }
+ renderPlanCflPills();
+ });
+
+ function parseLgd(str) {
+ const m = String(str || '').match(/^(.+?)\s*\((\d+)\)\s*$/);
+ if (m) return { name: m[1].trim(), lgd: m[2] };
+ return { name: String(str || '').trim(), lgd: '' };
+ }
+
+ function excelSerialToIso(val) {
+ if (typeof val === 'number' && val > 20000) {
+ const d = new Date(Math.round((val - 25569) * 86400 * 1000));
+ return d.toISOString().slice(0, 10);
+ }
+ const s = String(val || '').trim();
+ if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+ if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+ const [dd, mm, yy] = s.split('/');
+ return `${yy}-${mm}-${dd}`;
+ }
+ return s;
+ }
+
+ function isBlockedRow(r) { return !!(r.skip && r.issue && r.issue !== 'Reporting row'); }
+ function renderStagingTable() {
+ const area = document.getElementById('plan-staging-area');
+ area.classList.remove('hidden');
+ const activeRows = state.stagingPlan.filter(r => !r.skip);
+ const blockedRows = state.stagingPlan.filter(isBlockedRow);
+ const skippedCount = state.stagingPlan.filter(r => r.skip && !isBlockedRow(r)).length;
+ const issuesCount = activeRows.filter(r => !r.clean).length;
+ document.getElementById('staging-summary').textContent =
+ `${activeRows.length} camp row(s) (${document.getElementById('plan-duration').value}) • ${skippedCount} reporting/blank skipped • ${issuesCount} need cleaning` + (blockedRows.length ? ` • ${blockedRows.length} BLOCKED: ${blockedRows[0].issue}` : '');
+ document.getElementById('commit-plan-btn').disabled = issuesCount > 0 || activeRows.length === 0;
+
+ document.getElementById('staging-tbody').innerHTML = state.stagingPlan.map((r, idx) => `
+ <tr class="${isBlockedRow(r) ? 'bg-rose-50 text-rose-700' : r.skip ? 'bg-slate-100 text-slate-400 line-through' : r.clean ? '' : 'bg-amber-50/70'}">
+ <td class="py-2 px-3">${idx + 1}</td>
+ <td class="py-2 px-3">${escHtml(r.cfl)} / ${escHtml(r.block)}</td>
+ <td class="py-2 px-3">${escHtml(r.village || '—')} / ${escHtml(r.gp)} ${r.lgd ? `<span class="text-[10px] text-slate-400">(${escHtml(r.lgd)})</span>` : ''}</td>
+ <td class="py-2 px-3 whitespace-nowrap">${escHtml(r.date)}</td>
+ <td class="py-2 px-3">${escHtml(r.campType || 'Target')} / ${Number(r.targetPop || 60)}</td>
+ <td class="py-2 px-3">${Number(r.numCamps || 1)}</td>
+ <td class="py-2 px-3">${r.skip
+ ? (isBlockedRow(r) ? `<span class="font-semibold">${escHtml(r.issue)}</span>` : '<span class="text-slate-500 font-medium no-underline">Skipped</span>')
+ : r.clean
+ ? '<span class="text-emerald-700 font-semibold">Clean</span>'
+ : `<span class="text-amber-700 font-semibold">${escHtml(r.issue)}</span>`}</td>
+ </tr>
+ `).join('');
+ }
+
+ document.getElementById('plan-csv-input').addEventListener('change', (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ const isExcel = /\.xlsx?$/i.test(file.name);
+ const reader = new FileReader();
+ reader.onload = () => {
+ const parsedRows = [];
+ if (isExcel && window.XLSX) {
+ const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+ wb.SheetNames.forEach(sheetName => {
+ const ws = wb.Sheets[sheetName];
+ const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+ const hdrIdx = rawRows.findIndex(r => r.some(c => /^(camp\s*date|s\.?\s*no)$/i.test(String(c).trim())));
+ if (hdrIdx >= 0) {
+ let cflRaw = '';
+ let districtName = '';   // blank = the server uses the CFL's own district
+ for (let i = 0; i < hdrIdx; i++) {
+ const line = rawRows[i].join(' ');
+ const mCfl = line.match(/CFL center\s*-\s*([^,]+)/i);
+ const mDist = line.match(/Dist\s*-\s*([^(]+)/i);
+ if (mCfl) cflRaw = mCfl[1].trim();
+ if (mDist) districtName = mDist[1].trim().toUpperCase();
+ }
+ const rc = resolvePlanCfl(cflRaw), cflName = rc.cfl || String(cflRaw).toUpperCase();
+ const planIssue = rc.issue;   // the trainer is optional: plan rows are not given to anyone
+ rawRows.slice(hdrIdx + 2).forEach(cols => {
+ if (!cols || !cols.some(Boolean)) return;
+ const gpRaw = String(cols[6] || '').trim();
+ const vilRaw = String(cols[7] || '').trim();
+ const subj = String(cols[11] || '').trim();
+ const isReporting = gpRaw.toLowerCase().includes('cfl center') || subj.toLowerCase() === 'reporting' || !vilRaw;
+ parsedRows.push({
+ district: districtName,
+ cfl: cflName,
+ block: sheetName.trim(),
+ village: vilRaw,
+ gp: gpRaw,
+ lgd: '',
+ venue: String(cols[5] || 'Anganwadi/Panchayat').trim(),
+ date: excelSerialToIso(cols[1]),
+ timeSlot: '09:00-15:00',
+ numCamps: isReporting ? 0 : (parseInt(cols[8] || '1', 10) || 1),
+ targetPop: isReporting ? 0 : (parseInt(cols[9] || '60', 10) || 60),
+ campType: isReporting ? 'Reporting' : String(cols[10] || 'Target').trim(),
+ trainerId: '',
+ trainerName: '',
+ skip: isReporting || !!planIssue,
+ clean: false,
+ issue: isReporting ? 'Reporting row' : (planIssue || 'Needs cleaning')
+ });
+ });
+ }
+ });
+ } else {
+ const text = typeof reader.result === 'string' ? reader.result : new TextDecoder().decode(reader.result);
+ const lines = text.split(/\r?\n/).filter(l => l.trim());
+ lines.slice(1).forEach(line => {
+ const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+ const rc = resolvePlanCfl(cols[1]), cflVal = rc.cfl || String(cols[1] || '').toUpperCase();
+ const planIssue = rc.issue;
+ parsedRows.push({
+ district: cols[0] || '',
+ cfl: cflVal,
+ block: cols[2] || '',
+ village: cols[3] || '',
+ gp: cols[4] || '',
+ lgd: '',
+ venue: cols[5] || 'Anganwadi',
+ date: excelSerialToIso(cols[6] || state.todayStr),
+ timeSlot: '09:00-15:00',
+ numCamps: parseInt(cols[7] || '1', 10) || 1,
+ targetPop: parseInt(cols[8] || '60', 10) || 60,
+ campType: cols[9] || 'Target',
+ trainerId: '',
+ trainerName: '',
+ skip: !!planIssue,
+ clean: false,
+ issue: planIssue || 'Needs cleaning'
+ });
+ });
+ }
+ state.stagingPlan = parsedRows;
+ renderStagingTable();
+ const blocked = parsedRows.filter(r => r.skip && r.issue && r.issue !== 'Reporting row');
+ showToast(blocked.length ? `${blocked.length} row(s) cannot be published: ${blocked[0].issue}` : `Parsed ${parsedRows.length} row(s) from ${file.name}`, blocked.length ? 'error' : undefined);
+ };
+ if (isExcel) reader.readAsArrayBuffer(file);
+ else reader.readAsText(file);
+ });
+
+ document.getElementById('clean-plan-btn').addEventListener('click', () => {
+ const cap = str => String(str || '').trim().replace(/\s+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+ state.stagingPlan = state.stagingPlan.map(r => {
+ if (r.skip) return { ...r, clean: true, issue: r.issue === 'Reporting row' ? '' : r.issue };
+ const vParsed = parseLgd(r.village);
+ const gParsed = parseLgd(r.gp);
+ return {
+ ...r,
+ district: String(r.district || '').trim().toUpperCase(),
+ block: cap(r.block),
+ village: cap(vParsed.name),
+ gp: cap(gParsed.name),
+ lgd: vParsed.lgd || gParsed.lgd,
+ date: excelSerialToIso(r.date),
+ clean: true,
+ issue: ''
+ };
+ });
+ renderStagingTable();
+ showToast('Cleaned and normalized plan rows');
+ });
+
+ document.getElementById('commit-plan-btn').addEventListener('click', async () => {
+ const btn = document.getElementById('commit-plan-btn');
+ btn.disabled = true;
+ try {
+ const res = await apiCall('publish_plan', { rows: state.stagingPlan, ...window.getPlanRange() });
+ state.stagingPlan = [];
+ document.getElementById('plan-staging-area').classList.add('hidden');
+ await loadBootstrap();
+ const sk = [];
+ if (res.other_cfl_skipped) sk.push(res.other_cfl_skipped + ' for another CFL');
+ if (res.unknown_cfl_skipped) sk.push(res.unknown_cfl_skipped + ' with an unknown CFL name');
+ if (res.duplicates_skipped) sk.push(res.duplicates_skipped + ' already existed');
+ showToast(`Published ${res.inserted} camp(s)` + (sk.length ? '. Skipped: ' + sk.join(', ') : ''), res.inserted ? undefined : 'error');
+ state.coordTab = 'camps';
+ renderCoordinatorView();
+ } catch (err) {
+ showToast(err.message, 'error');
+ btn.disabled = false;
+ }
+ });
+
+ function updatePastWorkSummary() {
+ const el = document.getElementById('past-work-summary');
+ if (!el) return;
+ const c25 = state.pastWork.filter(p => String(p.work_year) === '2025').length;
+ const c26 = state.pastWork.filter(p => String(p.work_year) === '2026').length;
+ el.textContent = `Database records in historical work: ${state.pastWork.length} total (${c25} in 2025, ${c26} in 2026).`;
+ }
+
+ document.getElementById('past-work-input').addEventListener('change', (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ const isExcel = /\.xlsx?$/i.test(file.name);
+ const reader = new FileReader();
+ reader.onload = async () => {
+ try {
+ let rawRows = [];
+ if (isExcel && window.XLSX) {
+ const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+ const ws = wb.Sheets[wb.SheetNames[0]];
+ rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+ } else {
+ const text = typeof reader.result === 'string' ? reader.result : new TextDecoder().decode(reader.result);
+ rawRows = text.split(/\r?\n/).filter(l => l.trim()).map(line => line.split(',').map(c => c.trim().replace(/^"|"$/g, '')));
+ }
+ const hdrIdx = rawRows.findIndex(r => r.some(c => String(c).trim().toLowerCase() === 'cfl name'));
+ const startIdx = hdrIdx >= 0 ? hdrIdx + 1 : 1;
+ const hdr = hdrIdx >= 0 ? rawRows[hdrIdx].map(c => String(c).trim().toLowerCase()) : [];
+ const colIdx = (name, fallback) => {
+ const i = hdr.indexOf(name.toLowerCase());
+ return i >= 0 ? i : fallback;
+ };
+ const rowsToImport = rawRows.slice(startIdx).filter(r => r.some(Boolean)).map(cols => {
+ const rawDate = excelSerialToIso(cols[colIdx('Date of Program', 6)] || '2025-04-01');
+ const yr = rawDate.slice(0, 4) || '2025';
+ const m = parseInt(cols[colIdx('Male', 8)] || '0', 10) || 0;
+ const f = parseInt(cols[colIdx('Female', 9)] || '0', 10) || 0;
+ const o = parseInt(cols[colIdx('Third Gender', 10)] || '0', 10) || 0;
+ const tot = parseInt(cols[colIdx('Number of Participants', 7)] || '0', 10) || (m + f + o);
+ const cflVal = String(cols[colIdx('CFL Name', 1)] || '').trim().toUpperCase();
+ const trnRaw = String(cols[colIdx('Updated By', 12)] || '').trim();
+ const matchedTrn = state.trainers.find(t =>
+ (t.username || '').toLowerCase() === trnRaw.toLowerCase()
+ || (t.name || '').toLowerCase() === trnRaw.toLowerCase()
+ || (cflVal && (t.cfl_name || '').toUpperCase() === cflVal)
+ );
+ return {
+ year: yr,
+ date: rawDate,
+ district: String(cols[colIdx('District', 0)] || '').trim(),
+ cfl: cflVal,
+ block: String(cols[colIdx('Name of Block', 2)] || '').trim(),
+ village: String(cols[colIdx('Name of Village', 3)] || '').trim(),
+ gp: String(cols[colIdx('Name of Gram Panchayat (Gp)', 4)] || '').trim(),
+ venue: String(cols[colIdx('Program Venue (cfl/outdoor/other)', 5)] || '').trim(),
+ total: tot, m, f, others: o,
+ topic: String(cols[colIdx('Topics of Programme (Specify Y/N)', 11)] || '').trim(),
+ trainerId: matchedTrn ? matchedTrn.trainer_id : null,
+ trainerName: matchedTrn ? matchedTrn.name : trnRaw
+ };
+ });
+
+ const res = await apiCall('import_past_work', { rows: rowsToImport });
+ await loadBootstrap();
+ updatePastWorkSummary();
+ showToast(`Imported ${res.imported} historical record(s) into SQLite`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ };
+ if (isExcel) reader.readAsArrayBuffer(file);
+ else reader.readAsText(file);
+ });
+
+ function syncManageActionButton(selectEl, btnEl) {
+ if (!selectEl || !btnEl) return;
+ const opt = selectEl.options[selectEl.selectedIndex];
+ const isActive = opt ? Number(opt.dataset.isActive ?? 1) === 1 : true;
+ btnEl.textContent = isActive ? 'Deactivate' : 'Reactivate';
+ btnEl.className = isActive
+ ? 'px-3 py-1.5 bg-rose-700 hover:bg-rose-800 text-white rounded-lg text-xs font-semibold'
+ : 'px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-semibold';
+ }
+
+ function renderMasters() {
+ document.getElementById('masters-trainers-list').innerHTML = state.trainers.filter(visPast).map(t => {
+ const isActive = Number(t.is_active ?? 1) === 1;
+ const mob = t.mobile_number || t.mobile || '';
+ return `
+ <div class="py-2.5 flex items-center justify-between gap-2">
+ <div>
+ <div class="font-semibold text-slate-900">${escHtml(t.name)} <span class="text-slate-400">(${escHtml(t.trainer_id)})</span></div>
+ <div class="text-slate-500">Username: ${escHtml(t.username)} &bull; Mobile: ${mob ? '<span class="text-slate-700 font-medium">' + escHtml(mob) + '</span>' : '<span class="text-amber-600">Not set</span>'} &bull; CFL: ${escHtml(t.cfl_name)}${!isActive && t.left_at ? ' &bull; Left: ' + escHtml(String(t.left_at).slice(0, 10)) : ''}</div>
+ </div>
+ <div class="flex items-center gap-2 flex-wrap justify-end">
+ <button type="button" data-edit-mobile="${escHtml(t.trainer_id)}" data-trainer-name="${escHtml(t.name)}" data-current-mobile="${escHtml(mob)}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">${mob ? 'Edit Mobile' : '+ Mobile'}</button>
+ ${unBtn(t.trainer_id, t.name)}${rmBtn(t.trainer_id, t.name)}
+ <button type="button" data-reset-pin="${escHtml(t.trainer_id)}" data-trainer-name="${escHtml(t.name)}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">Reset PIN</button>
+ <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${isActive ? 'Active' : 'Inactive'}</span>
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ const trnSel = document.getElementById('manage-trn-select');
+ if (trnSel) {
+ trnSel.innerHTML = state.trainers.map(t => {
+ const isActive = Number(t.is_active ?? 1) === 1;
+ return `<option value="${escHtml(t.trainer_id)}" data-name="${escHtml(t.name)}" data-is-active="${isActive ? 1 : 0}">${escHtml(t.name)} (${escHtml(t.trainer_id)}) — ${isActive ? 'Active' : 'Inactive'}</option>`;
+ }).join('');
+ syncManageActionButton(trnSel, document.getElementById('manage-trn-submit'));
+ }
+
+ const bcListEl = document.getElementById('masters-block-coords-list');
+ if (bcListEl) {
+ bcListEl.innerHTML = state.blockCoords.length === 0
+ ? `<div class="py-2.5 text-slate-500">No block coordinators added yet.</div>`
+ : state.blockCoords.filter(visPast).map(bc => {
+ const bcId = bc.block_coordinator_id || bc.trainer_id || bc.id || '';
+ const isActive = Number(bc.is_active ?? 1) === 1;
+ const mob = bc.mobile_number || bc.mobile || '';
+ return `
+ <div class="py-2.5 flex items-center justify-between gap-2">
+ <div>
+ <div class="font-semibold text-slate-900">${escHtml(bc.name)} <span class="text-slate-400">(${escHtml(bcId)})</span></div>
+ <div class="text-slate-500">Username: ${escHtml(bc.username)} &bull; Mobile: ${mob ? '<span class="text-slate-700 font-medium">' + escHtml(mob) + '</span>' : '<span class="text-amber-600">Not set</span>'} &bull; CFL: ${escHtml(bc.cfl_name)}${bc.block_name ? ' &bull; Block: ' + escHtml(bc.block_name) : ''}${!isActive && bc.left_at ? ' &bull; Left: ' + escHtml(String(bc.left_at).slice(0, 10)) : ''}</div>
+ </div>
+ <div class="flex items-center gap-2 flex-wrap justify-end">
+ <button type="button" data-edit-mobile="${escHtml(bcId)}" data-trainer-name="${escHtml(bc.name)}" data-current-mobile="${escHtml(mob)}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">${mob ? 'Edit Mobile' : '+ Mobile'}</button>
+ ${unBtn(bcId, bc.name)}${rmBtn(bcId, bc.name)}
+ <button type="button" data-reset-pin="${escHtml(bcId)}" data-trainer-name="${escHtml(bc.name)}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">Reset PIN</button>
+ <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${isActive ? 'Active' : 'Inactive'}</span>
+ </div>
+ </div>
+ `;
+ }).join('');
+ }
+
+ const bcSel = document.getElementById('manage-bc-select');
+ if (bcSel) {
+ bcSel.innerHTML = state.blockCoords.length === 0
+ ? `<option value="" disabled selected>No block coordinators available</option>`
+ : state.blockCoords.map(bc => {
+ const bcId = bc.block_coordinator_id || bc.trainer_id || bc.id || '';
+ const isActive = Number(bc.is_active ?? 1) === 1;
+ return `<option value="${escHtml(bcId)}" data-name="${escHtml(bc.name)}" data-is-active="${isActive ? 1 : 0}">${escHtml(bc.name)} (${escHtml(bcId)}) — ${isActive ? 'Active' : 'Inactive'}</option>`;
+ }).join('');
+ syncManageActionButton(bcSel, document.getElementById('manage-bc-submit'));
+ }
+
+ { const ab = document.getElementById('add-admin-btn'); if (ab) ab.classList.toggle('hidden', !state.currentUser || !['ADMIN01', 'ADMIN02'].includes(String(state.currentUser.id || '').toUpperCase())); }
+ document.getElementById('masters-coords-list').innerHTML = state.coordinators.map(c => `
+ <div class="py-2.5 flex items-center justify-between">
+ <div>
+ <div class="font-semibold text-slate-900">${escHtml(c.name)} <span class="text-teal-700">(${escHtml(c.login_id)})</span></div>
+ <div class="text-slate-500">Username: ${escHtml(c.username || '')} &bull; ${c.mobile_number ? 'Mobile: ' + escHtml(c.mobile_number) : 'No mobile set'}${c.cfl_name ? ' &bull; CFL: ' + escHtml(c.cfl_name) : ''}</div>
+ </div>
+ <div class="flex items-center gap-2 flex-wrap justify-end">${unBtn(c.login_id, c.name)}${adminBtns(c)}<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${Number(c.is_active) === 1 ? 'Active' : 'Inactive'}</span></div>
+ </div>
+ `).join('');
+
+ const locQ = (document.getElementById('masters-location-search')?.value || '').trim().toLowerCase();
+ const filteredLocs = state.locations.filter(l => !locQ
+ || (l.district || '').toLowerCase().includes(locQ)
+ || (l.cfl_name || '').toLowerCase().includes(locQ)
+ || (l.block_name || '').toLowerCase().includes(locQ)
+ || (l.village_name || '').toLowerCase().includes(locQ)
+ || (l.gp_name || '').toLowerCase().includes(locQ)
+ );
+ document.getElementById('masters-locations-tbody').innerHTML = filteredLocs.length === 0
+ ? `<tr><td colspan="6" class="py-4 text-center text-slate-500">No matching locations found.</td></tr>`
+ : filteredLocs.map(l => {
+ const locId = l.id ?? '';
+ return `
+ <tr class="hover:bg-slate-50">
+ <td class="py-2 px-3">${escHtml(l.district)}</td>
+ <td class="py-2 px-3 font-medium">${escHtml(l.cfl_name)}</td>
+ <td class="py-2 px-3">${escHtml(l.block_name)}</td>
+ <td class="py-2 px-3">${escHtml(l.village_name)}</td>
+ <td class="py-2 px-3">${escHtml(l.gp_name)}</td>
+ <td class="py-2 px-3 text-right whitespace-nowrap space-x-1">
+ <button type="button" data-edit-loc="${escHtml(locId)}" data-district="${escHtml(l.district)}" data-cfl="${escHtml(l.cfl_name)}" data-block="${escHtml(l.block_name)}" data-village="${escHtml(l.village_name)}" data-gp="${escHtml(l.gp_name)}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">Edit</button>
+ <button type="button" data-delete-loc="${escHtml(locId)}" data-village="${escHtml(l.village_name)}" class="px-2 py-0.5 rounded-md border border-rose-200 text-[11px] text-rose-700 hover:bg-rose-50">Remove</button>
+ </td>
+ </tr>
+ `;
+ }).join('');
+ }
+
+ async function handleToggleAccountStatus(id, name, currentIsActive) {
+ if (!id) return;
+ const nextActive = Number(currentIsActive) === 1 ? 0 : 1;
+ const promptMsg = nextActive === 0
+ ? `Deactivate ${name} (${id})? They will no longer be able to log in, while past camps and reports stay preserved.`
+ : `Reactivate ${name} (${id}) so they can log in again?`;
+ if (!(await uiConfirm(promptMsg, { title: nextActive === 0 ? 'Deactivate account' : 'Reactivate account', confirmText: nextActive === 0 ? 'Deactivate' : 'Reactivate', danger: nextActive === 0 }))) return;
+ try {
+ await apiCall('set_trainer_active', { trainer_id: id, is_active: nextActive });
+ await loadBootstrap();
+ renderMasters();
+ showToast(nextActive === 0 ? `Deactivated ${name} (${id})` : `Reactivated ${name} (${id})`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ }
+
+ document.getElementById('add-trainer-toggle').addEventListener('click', () => {
+ document.getElementById('deactivate-trainer-form').classList.add('hidden');
+ document.getElementById('add-trainer-form').classList.toggle('hidden');
+ });
+
+ document.getElementById('deactivate-trainer-toggle').addEventListener('click', () => {
+ document.getElementById('add-trainer-form').classList.add('hidden');
+ document.getElementById('deactivate-trainer-form').classList.toggle('hidden');
+ });
+
+ document.getElementById('manage-trn-select').addEventListener('change', (e) => {
+ syncManageActionButton(e.target, document.getElementById('manage-trn-submit'));
+ });
+
+ document.getElementById('deactivate-trainer-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const sel = document.getElementById('manage-trn-select');
+ const opt = sel.options[sel.selectedIndex];
+ if (!opt || !sel.value) return;
+ await handleToggleAccountStatus(sel.value, opt.dataset.name || sel.value, opt.dataset.isActive);
+ });
+
+ document.getElementById('add-trainer-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const mobileVal = document.getElementById('new-trn-mobile').value.replace(/\D/g, '');
+ if (mobileVal.length !== 10) {
+ showToast('Please enter a valid 10-digit mobile number', 'error');
+ return;
+ }
+ try {
+ const res = await apiCall('add_trainer', {
+ name: document.getElementById('new-trn-name').value.trim(),
+ mobile_number: mobileVal,
+ username: document.getElementById('new-trn-user').value.trim(),
+ pin: document.getElementById('new-trn-pin').value.trim(),
+ cfl: document.getElementById('new-trn-cfl').value.trim(),
+ district: document.getElementById('new-trn-dist').value.trim() || 'INDORE',
+ });
+ e.target.reset();
+ e.target.classList.add('hidden');
+ await loadBootstrap();
+ renderMasters();
+ showToast(`Added trainer ${res.trainer_id}`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ });
+
+ document.getElementById('add-block-coord-toggle').addEventListener('click', () => {
+ document.getElementById('deactivate-bc-form').classList.add('hidden');
+ document.getElementById('add-block-coord-form').classList.toggle('hidden');
+ });
+
+ document.getElementById('deactivate-bc-toggle').addEventListener('click', () => {
+ document.getElementById('add-block-coord-form').classList.add('hidden');
+ document.getElementById('deactivate-bc-form').classList.toggle('hidden');
+ });
+
+ document.getElementById('manage-bc-select').addEventListener('change', (e) => {
+ syncManageActionButton(e.target, document.getElementById('manage-bc-submit'));
+ });
+
+ document.getElementById('deactivate-bc-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const sel = document.getElementById('manage-bc-select');
+ const opt = sel.options[sel.selectedIndex];
+ if (!opt || !sel.value) return;
+ await handleToggleAccountStatus(sel.value, opt.dataset.name || sel.value, opt.dataset.isActive);
+ });
+
+ document.getElementById('add-block-coord-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const mobileVal = document.getElementById('new-bc-mobile').value.replace(/\D/g, '');
+ if (mobileVal.length !== 10) {
+ showToast('Please enter a valid 10-digit mobile number', 'error');
+ return;
+ }
+ try {
+ const res = await apiCall('add_block_coordinator', {
+ name: document.getElementById('new-bc-name').value.trim(),
+ mobile_number: mobileVal,
+ username: document.getElementById('new-bc-user').value.trim(),
+ pin: document.getElementById('new-bc-pin').value.trim(),
+ cfl: document.getElementById('new-bc-cfl').value.trim(),
+ block_name: document.getElementById('new-bc-block').value.trim(),
+ district: document.getElementById('new-bc-dist').value.trim() || 'INDORE',
+ });
+ e.target.reset();
+ e.target.classList.add('hidden');
+ await loadBootstrap();
+ renderMasters();
+ showToast(`Added block coordinator ${res.block_coordinator_id || res.trainer_id || ''}`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ });
+
+ document.getElementById('add-village-toggle').addEventListener('click', () => {
+ document.getElementById('add-village-form').classList.toggle('hidden');
+ });
+
+ document.getElementById('masters-location-search')?.addEventListener('input', renderMasters);
+
+ document.addEventListener('click', async (e) => {
+ const editLocBtn = e.target.closest('[data-edit-loc]');
+ if (editLocBtn) {
+ const id = editLocBtn.dataset.editLoc;
+ const lv = await uiForm({
+ title: 'Edit location', submitText: 'Save changes',
+ fields: [
+ { name: 'district', label: 'District', value: editLocBtn.dataset.district || '' },
+ { name: 'cfl', label: 'CFL name', value: editLocBtn.dataset.cfl || '', readonly: !!(state.currentUser && state.currentUser.scope_cfl) },
+ { name: 'block', label: 'Block', value: editLocBtn.dataset.block || '' },
+ { name: 'village', label: 'Village', value: editLocBtn.dataset.village || '' },
+ { name: 'gp', label: 'Gram Panchayat', value: editLocBtn.dataset.gp || '' }
+ ],
+ validate: x => (!x.district || !x.cfl || !x.block || !x.village) ? 'District, CFL, block and village are required.' : ''
+ });
+ if (!lv) return;
+ const district = lv.district, cfl = lv.cfl, block = lv.block, village = lv.village, gp = lv.gp;
+ try {
+ await apiCall('update_location', {
+ id,
+ district: district.trim(),
+ cfl: cfl.trim(),
+ block: block.trim(),
+ village: village.trim(),
+ gp: gp.trim(),
+ });
+ await loadBootstrap();
+ renderMasters();
+ showToast('Updated location');
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ return;
+ }
+ const delLocBtn = e.target.closest('[data-delete-loc]');
+ if (delLocBtn) {
+ const id = delLocBtn.dataset.deleteLoc;
+ const vName = delLocBtn.dataset.village || 'location';
+ if (!(await uiConfirm(`Remove "${vName}" from the master locations? Camps already created keep their village name.`, { title: 'Remove location', confirmText: 'Remove', danger: true }))) return;
+ try {
+ await apiCall('delete_location', { id });
+ await loadBootstrap();
+ renderMasters();
+ showToast(`Removed ${vName}`);
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ }
+ });
+
+ document.getElementById('add-village-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ try {
+ await apiCall('add_location', {
+ district: document.getElementById('new-loc-district').value.trim(),
+ cfl: document.getElementById('new-loc-cfl').value.trim(),
+ block: document.getElementById('new-loc-block').value.trim(),
+ village: document.getElementById('new-loc-village').value.trim(),
+ gp: document.getElementById('new-loc-gp').value.trim(),
+ });
+ e.target.reset();
+ e.target.classList.add('hidden');
+ await loadBootstrap();
+ renderMasters();
+ showToast('Added location to database');
+ } catch (err) {
+ showToast(err.message, 'error');
+ }
+ });
+
+ const EXPORT_HEADERS = [
+ 'Camp ID', 'District', 'CFL Name', 'Name of Block', 'Name of Village', 'Name of Gram Panchayat', 'Program Venue', 'Date of Program',
+ 'Total Attendees', 'M', 'F', 'Others', 'Touchpoint / Nature of Program', 'Topics of Program', 'Other Topics', 'Training Methods',
+ 'Camp Status', 'Reported By', 'Reporter Role', 'Reopened By'
+ ];
+ function exportRowFor(c) {
+ return [c.camp_id, c.district, c.cfl_name, c.block_name, c.village_name, c.gp_name, c.venue, c.camp_date,
+ c.total_attendees, c.male, c.female, c.others, c.touchpoint, c.topics, c.other_topics, c.methods,
+ getEffectiveStatus(c), c.reported_by_name || '', ROLE_LABELS[c.reported_by_role] || c.reported_by_role || '', c.reopened_by || ''];
+ }
+ function exportMeta() {
+ const u = state.currentUser || {};
+ return ['CFL Camp Report - PriyaSakhi Mahila Sangh', 'Filters: ' + dashFilterText(), 'Exported: ' + new Date().toLocaleString('en-IN') + ' by ' + (u.name || '') + ' (' + (u.login_id || u.id || '') + ')'];
+ }
+ // spreadsheets run text that starts with = + - @ as a formula: neutralise it
+ function csvCell(v) {
+ let t = String(v ?? '');
+ if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t;
+ return '"' + t.replace(/"/g, '""') + '"';
+ }
+ document.getElementById('download-camp-excel-btn').addEventListener('click', () => {
+ const rows = dashCamps();
+ if (!rows.length) { showToast('No camps match the current filters', 'error'); return; }
+ const lines = [...exportMeta().map(csvCell), '', EXPORT_HEADERS.map(csvCell).join(','), ...rows.map(c => exportRowFor(c).map(csvCell).join(','))];
+ const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = `CFL_Camp_Report_${state.todayStr}.csv`;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+ showToast(`Exported ${rows.length} camp record(s) matching the filters`);
+ });
+
+ window.addEventListener('DOMContentLoaded', async () => {
+ try {
+ const s = await apiCall('session', null, 'GET');
+ if (s.today) state.todayStr = s.today;
+ if (s.user) {
+ await loadBootstrap();
+ }
+ } catch (e) {
+ // Not logged in yet
+ }
+ renderApp();
+ });
+ 
+ // ---- My Profile: every role can change own name, mobile and PIN ----
+ function openProfile() {
+ const u = state.currentUser; if (!u) return;
+ const old = document.getElementById('profile-modal'); if (old) old.remove();
+ const m = document.createElement('div');
+ m.id = 'profile-modal';
+ m.className = 'fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 sm:p-4';
+ const inp = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600';
+ const lbl = 'block text-xs font-semibold text-slate-700 mb-1';
+ m.innerHTML = `
+ <form id="profile-form" class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 sm:p-6 space-y-3.5 max-h-[92vh] overflow-y-auto shadow-xl">
+ <div class="flex items-start justify-between">
+ <div><h2 class="text-base font-bold text-slate-900">My Profile</h2>
+ <p id="pf-info" class="text-xs text-slate-500 mt-0.5"></p></div>
+ <button type="button" id="pf-close" class="text-slate-400 hover:text-slate-700 text-xl leading-none" aria-label="Close">&times;</button>
+ </div>
+ <div><label class="${lbl}" for="pf-name">Name</label><input id="pf-name" class="${inp}" maxlength="60" required autocomplete="name"></div>
+ <div><label class="${lbl}" for="pf-mobile">Mobile number (used to sign in)</label><input id="pf-mobile" class="${inp}" type="tel" inputmode="numeric" maxlength="14" required autocomplete="tel"></div>
+ <div><label class="${lbl}" for="pf-new">New PIN <span class="font-normal text-slate-500">(leave empty to keep your PIN)</span></label><input id="pf-new" class="${inp}" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 digits" autocomplete="new-password"></div>
+ <div><label class="${lbl}" for="pf-new2">Confirm new PIN</label><input id="pf-new2" class="${inp}" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 digits" autocomplete="new-password"></div>
+ <div class="pt-1 border-t border-slate-100"><label class="${lbl} mt-3" for="pf-cur">Current PIN <span class="font-normal text-slate-500">(needed to save)</span></label><input id="pf-cur" class="${inp}" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Your current 4-digit PIN" autocomplete="current-password"></div>
+ <div id="pf-err" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+ <button type="submit" id="pf-save" class="w-full py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-xl text-sm transition">Save changes</button>
+ </form>`;
+ document.body.appendChild(m);
+ const $ = (id) => document.getElementById(id);
+ $('pf-info').textContent = (u.login_id || u.id || '') + (u.cfl_name ? ' • ' + u.cfl_name : '');
+ $('pf-name').value = u.name || '';
+ $('pf-mobile').value = u.mobile_number || '';
+ const close = () => m.remove();
+ $('pf-close').onclick = close;
+ m.addEventListener('click', (e) => { if (e.target === m) close(); });
+ $('profile-form').addEventListener('submit', async (e) => {
+ e.preventDefault();
+ const err = $('pf-err'); err.classList.add('hidden');
+ const fail = (t) => { err.textContent = t; err.classList.remove('hidden'); };
+ const np = $('pf-new').value.trim();
+ if (np && !/^\d{4}$/.test(np)) return fail('New PIN must be exactly 4 digits.');
+ if (np !== $('pf-new2').value.trim()) return fail('The two new PINs do not match.');
+ const btn = $('pf-save'); btn.disabled = true;
+ try {
+ await apiCall('update_profile', { current_pin: $('pf-cur').value.trim(), new_pin: np, name: $('pf-name').value.trim(), mobile_number: $('pf-mobile').value.trim() });
+ close();
+ await loadBootstrap();
+ renderApp();
+ showToast(np ? 'Saved. Use your new PIN next time.' : 'Profile saved');
+ } catch (ex) { fail(ex.message || 'Could not save. Try again.'); btn.disabled = false; }
+ });
+ }
+ </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+
+<script>
+// ===== Phase 3 & 4: summaries, WhatsApp reminders, drafts, co-trainers, Action Centre, Excel export =====
+function coTrainers(c) { try { const x = JSON.parse(c.co_trainers || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } }
+function pendingReports(camps) {   // planned camps whose date has passed and are not reported (includes locked)
+  return camps.filter(c => isOpen(c) && c.camp_date < state.todayStr);
+}
+function cflLink(name) {
+  const n = String(name || '').trim();
+  if (!n) return '<span class="text-slate-400">&mdash;</span>';
+  return `<button type="button" data-cfl-team="${escHtml(n)}" class="text-teal-700 font-semibold underline decoration-dotted underline-offset-2 hover:text-teal-900 text-left">${escHtml(n)}</button>`;
+}
+function cflPeople(cfl) {
+  const C = cflKey(cfl), same = x => cflKey(x.cfl_name) === C, live = x => Number(x.is_active ?? 1) === 1;
+  const mk = (x, role, order) => ({ order, role, name: x.name, block: x.block_name || '', mobile: String(x.mobile_number || x.mobile || '') });
+  let out = [
+    ...(state.coordinators || []).filter(x => same(x) && live(x)).map(x => mk(x, 'CFL Admin', 0)),
+    ...(state.blockCoords || []).filter(x => same(x) && live(x)).map(x => mk(x, 'Block Coordinator', 1)),
+    ...(state.trainers || []).filter(x => same(x) && live(x)).map(x => mk(x, 'Trainer', 2))
+  ];
+  if (!out.length) {
+    const L = { cfl_coordinator: ['CFL Admin', 0], block_coordinator: ['Block Coordinator', 1], trainer: ['Trainer', 2] };
+    out = [...(state.teamAdmins || []), ...(state.team || [])].filter(x => !x.cfl_name || same(x)).map(x => mk(x, (L[x.role] || ['Staff', 3])[0], (L[x.role] || [0, 3])[1]));
+  }
+  return out.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}
+function openCflTeam(cfl) {
+  const old = document.getElementById('cfl-team-modal'); if (old) old.remove();
+  const people = cflPeople(cfl), m = document.createElement('div');
+  m.id = 'cfl-team-modal';
+  m.className = 'fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 sm:p-4';
+  const row = p => {
+    const d = p.mobile.replace(/\D/g, '').slice(-10);
+    const call = d.length === 10 ? `<a href="tel:+91${d}" class="text-teal-700 font-semibold">${d}</a> <a target="_blank" rel="noopener" href="${waLink(d, '')}" class="ml-2 text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold">WhatsApp</a>` : '<span class="text-slate-400">No number yet</span>';
+    return `<div class="py-2.5 flex items-start justify-between gap-3"><div class="min-w-0"><div class="text-sm font-semibold text-slate-900">${escHtml(p.name)}</div><div class="text-[11px] text-slate-500">${escHtml(p.role)}${p.block ? ' &bull; ' + escHtml(p.block) : ''}</div></div><div class="text-xs text-right shrink-0">${call}</div></div>`;
+  };
+  const groups = ['CFL Admin', 'Block Coordinator', 'Trainer'].map(r => { const g = people.filter(p => p.role === r); return g.length ? `<div class="mb-2"><div class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mt-2">${r}${g.length > 1 ? 's' : ''} (${g.length})</div><div class="divide-y divide-slate-100">${g.map(row).join('')}</div></div>` : ''; }).join('');
+  m.innerHTML = `<div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 max-h-[88vh] overflow-y-auto shadow-xl"><div class="flex items-start justify-between mb-1"><div><h2 class="text-base font-bold text-slate-900">${escHtml(cfl)}</h2><p class="text-xs text-slate-500">${people.length} team member${people.length === 1 ? '' : 's'}</p></div><button type="button" data-close class="text-slate-400 hover:text-slate-700 text-2xl leading-none" aria-label="Close">&times;</button></div>${groups || '<div class="text-sm text-slate-500 py-6 text-center">No team members found for this CFL.</div>'}</div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); });
+  document.body.appendChild(m);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-cfl-team]'); if (b) { e.preventDefault(); openCflTeam(b.dataset.cflTeam); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('cfl-team-modal'); if (m) m.remove(); } });
+
+const visPast = x => state.showPast || Number(x.is_active ?? 1) === 1;
+document.addEventListener('change', e => { if (e.target.id === 'show-past-cb') { state.showPast = e.target.checked; renderMasters(); } });
+
+function unBtn(id, name) {   // only head-office Admins (ADMIN01 / ADMIN02) get the button; the server enforces it too
+  if (!state.currentUser || state.currentUser.scope_cfl) return '';
+  return `<button type="button" data-edit-name="${escHtml(id)}" data-current-name="${escHtml(name || '')}" class="px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100">Edit Name</button>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-edit-name]'); if (!b) return;
+  const v = await uiForm({ title: 'Change name', message: 'Account ' + b.dataset.editName, submitText: 'Save name',
+    fields: [{ name: 'name', label: 'Full name (with surname)', value: b.dataset.currentName, maxlength: 60 }],
+    validate: x => x.name.replace(/\s+/g, ' ').length >= 2 ? '' : 'Enter the full name.' });
+  if (!v) return;
+  try { await apiCall('update_name', { account_id: b.dataset.editName, name: v.name }); await loadBootstrap(); renderMasters(); showToast('Name updated'); }
+  catch (err) { showToast(err.message, 'error'); }
+});
+
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#add-admin-btn')) return;
+  const v = await uiForm({ title: 'Add Admin', message: 'A head-office Admin can see and manage every CFL.', submitText: 'Add Admin',
+    fields: [{ name: 'name', label: 'Full name', maxlength: 60 }, { name: 'mobile', label: '10-digit mobile number', type: 'tel', inputmode: 'numeric', maxlength: 14 }, { name: 'pin', label: '4-digit PIN', type: 'text', inputmode: 'numeric', maxlength: 4, help: 'Share it privately. They can change it from My Profile.' }],
+    validate: x => x.name.replace(/\s+/g, ' ').length < 2 ? 'Enter the full name.' : norm10(x.mobile).length !== 10 ? 'Enter a valid 10-digit mobile number.' : !/^\d{4}$/.test(x.pin) ? 'The PIN must be exactly 4 digits.' : '' });
+  if (!v) return;
+  try { const r = await apiCall('add_admin', { name: v.name, mobile_number: norm10(v.mobile), pin: v.pin }); await loadBootstrap(); renderMasters(); showToast('Added Admin ' + r.admin_id); }
+  catch (err) { showToast(err.message, 'error'); }
+});
+
+function rmBtn(id, name) {   // head-office Admins only; the server enforces it too
+  if (!state.currentUser || state.currentUser.scope_cfl) return '';
+  return `<button type="button" data-remove-account="${escHtml(id)}" data-account-name="${escHtml(name || id)}" class="px-2 py-0.5 rounded-md border border-rose-200 text-[11px] text-rose-700 hover:bg-rose-50">Remove</button>`;
+}
+function adminBtns(c) {   // Admin accounts list: the two main Admins manage everyone; CFL Admin rows are open to any head-office Admin
+  const u = state.currentUser || {}, id = String(c.login_id || c.id || '');
+  const main = ['ADMIN01', 'ADMIN02'].includes(String(u.id || '').toUpperCase());
+  if (u.scope_cfl || (id.toUpperCase().startsWith('ADMIN') && !main)) return '';
+  const mob = c.mobile_number || '', act = Number(c.is_active ?? 1) === 1, locked = ['ADMIN01', 'ADMIN02'].includes(id.toUpperCase()) || id === u.id;
+  const b = 'px-2 py-0.5 rounded-md border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100';
+  return `<button type="button" data-edit-mobile="${escHtml(id)}" data-trainer-name="${escHtml(c.name)}" data-current-mobile="${escHtml(mob)}" class="${b}">${mob ? 'Edit Mobile' : '+ Mobile'}</button>`
+    + `<button type="button" data-reset-pin="${escHtml(id)}" data-trainer-name="${escHtml(c.name)}" class="${b}">Reset PIN</button>`
+    + (locked ? '' : `<button type="button" data-toggle-trainer="${escHtml(id)}" data-next-active="${act ? 0 : 1}" data-trainer-name="${escHtml(c.name)}" class="${b}">${act ? 'Deactivate' : 'Reactivate'}</button>` + rmBtn(id, c.name));
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-remove-account]'); if (!b) return;
+  const id = b.dataset.removeAccount, nm = b.dataset.accountName;
+  if (!(await uiConfirm('Remove ' + nm + ' (' + id + ') permanently? They can no longer sign in. Camps and reports they made stay. To keep the record, use Deactivate instead.', { title: 'Remove account', confirmText: 'Remove', danger: true }))) return;
+  try { await apiCall('remove_account', { account_id: id }); await loadBootstrap(); renderMasters(); showToast('Removed ' + nm); }
+  catch (err) { showToast(err.message, 'error'); }
+});
+
+function waLink(mobile, text) {
+  const m = String(mobile || '').replace(/\D/g, '').slice(-10);
+  return 'https://wa.me/' + (m.length === 10 ? '91' + m : '') + '?text=' + encodeURIComponent(text);
+}
+function portalUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+function pendingText(camps, title) {
+  const by = {};
+  pendingReports(camps).sort((a, b) => a.camp_date.localeCompare(b.camp_date)).forEach(c => { (by[trainerLabel(c)] = by[trainerLabel(c)] || []).push(c); });
+  const lines = [];
+  Object.keys(by).forEach(n => { by[n].slice(0, 6).forEach(c => lines.push('- ' + n + ': ' + c.village_name + ' (' + c.camp_date + ')')); if (by[n].length > 6) lines.push('  ...and ' + (by[n].length - 6) + ' more for ' + n); });
+  return '*' + title + ' - pending camp reports* (' + state.todayStr + ')\n' + (lines.length ? lines.join('\n') : 'No pending reports. Thank you!') + '\n\nPlease report in the CFL Portal: ' + portalUrl();
+}
+function renderTrainerSummary(camps, myId) {
+  const ym = state.todayStr.slice(0, 7);
+  const mc = camps.filter(c => c.camp_date.slice(0, 7) === ym && c.status !== 'Cancelled' && c.status !== 'Postponed');
+  const done = mc.filter(c => c.status === 'Done').length, due = mc.filter(c => c.camp_date <= state.todayStr).length;
+  const overdue = pendingReports(camps).length, mine = camps.filter(c => c.status === 'Done' && c.reported_by_id === myId && c.camp_date.slice(0, 7) === ym).length;
+  const pct = due ? Math.round(done * 100 / due) : 0;
+  const tile = (v, l, cls) => `<div class="rounded-xl p-2 text-center ${cls}"><div class="text-base font-bold">${v}</div><div class="text-[10px] font-medium">${l}</div></div>`;
+  document.getElementById('trainer-summary').innerHTML = `
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between"><div class="text-xs font-bold text-slate-900">${escHtml(state.currentUser.cfl_name)} - this month</div><div class="text-[11px] font-semibold text-teal-700">${pct}% reported</div></div>
+      <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-teal-600" style="width:${pct}%"></div></div>
+      <div class="grid grid-cols-4 gap-2">${tile(mc.length, 'Planned', 'bg-sky-50 text-sky-800')}${tile(done, 'Reported', 'bg-emerald-50 text-emerald-800')}${tile(overdue, 'Overdue', overdue ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-600')}${tile(mine, 'By me', 'bg-teal-50 text-teal-800')}</div>
+      ${overdue ? `<a href="${waLink('', pendingText(camps, state.currentUser.cfl_name))}" target="_blank" rel="noopener" class="block text-center py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Remind the team on WhatsApp (${overdue} pending)</a>` : ''}
+    </div>`;
+}
+
+// ---- draft saving (keeps entries if the network drops) ----
+const draftKey = id => 'cfl_draft_' + id;
+function clearDraft(id) { try { localStorage.removeItem(draftKey(id)); } catch (e) {} }
+function saveDraft() {
+  try {
+    const id = document.getElementById('modal-camp-id').value; if (!id) return;
+    const g = x => document.getElementById(x).value;
+    localStorage.setItem(draftKey(id), JSON.stringify({
+      status: g('modal-status'), m: g('modal-m'), f: g('modal-f'), o: g('modal-others'), venue: g('modal-venue'), tp: g('modal-touchpoint'),
+      topics: [...document.querySelectorAll('input[name="modal-topic-cb"]:checked')].map(e => e.value), methods: g('modal-methods'), other: g('modal-other-topics'),
+      co: [...document.querySelectorAll('input[name="modal-co-cb"]:checked')].map(e => e.value), t: Date.now()
+    }));
+  } catch (e) {}
+}
+function restoreDraft(camp) {
+  try {
+    if (camp.status !== 'Planned') return;
+    const d = JSON.parse(localStorage.getItem(draftKey(camp.camp_id)) || 'null');
+    if (!d || Date.now() - d.t > 7 * 864e5) return;
+    const set = (x, v) => { document.getElementById(x).value = v; };
+    set('modal-status', d.status); set('modal-m', d.m); set('modal-f', d.f); set('modal-others', d.o); set('modal-venue', d.venue); set('modal-touchpoint', d.tp); set('modal-methods', d.methods); set('modal-other-topics', d.other);
+    document.getElementById('modal-total').value = (+d.m || 0) + (+d.f || 0) + (+d.o || 0);
+    document.querySelectorAll('input[name="modal-topic-cb"]').forEach(e => { e.checked = d.topics.includes(e.value); });
+    document.querySelectorAll('input[name="modal-co-cb"]').forEach(e => { e.checked = d.co.includes(e.value); });
+    showToast('Your unsaved entries were restored. Photos are not saved in drafts - add the photo again before saving.');
+  } catch (e) {}
+}
+document.getElementById('camp-modal-form').addEventListener('input', saveDraft);
+document.getElementById('camp-modal-form').addEventListener('change', saveDraft);
+
+// ---- co-trainer picker ----
+function populateCoTrainers(camp) {
+  const isCoord = state.currentUser.role === 'coordinator';
+  const people = isCoord
+    ? [...state.trainers.map(t => ({ id: t.trainer_id, name: t.name, cfl: t.cfl_name })), ...state.blockCoords.map(b => ({ id: b.bc_id || b.id, name: b.name, cfl: b.cfl_name }))].filter(p => (p.cfl || '').toUpperCase() === (camp.cfl_name || '').toUpperCase())
+    : (state.team || []);
+  const chosen = coTrainers(camp).map(x => x.id);
+  const list = people.filter(p => p.id !== camp.trainer_id);
+  document.getElementById('modal-cotrainers-wrap').classList.toggle('hidden', list.length === 0);
+  document.getElementById('modal-cotrainers').innerHTML = list.map(p => `<label class="flex items-center gap-1.5 px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] cursor-pointer"><input type="checkbox" name="modal-co-cb" value="${escHtml(p.id)}" ${chosen.includes(p.id) ? 'checked' : ''} class="rounded border-slate-300 text-teal-700" /><span>${escHtml(p.name)}</span></label>`).join('');
+}
+
+// ---- Admin Action Centre ----
+state.acMonth = null; state.acDay = null;
+const shiftMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const monthLabel = ym => new Date(ym + '-01T00:00:00').toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+function mobileOf(id) { const a = [...(state.trainers || []), ...(state.blockCoords || [])].find(x => (x.trainer_id || x.bc_id || x.id) === id); return a ? a.mobile_number : ''; }
+function renderActionCentre() {
+  const box = document.getElementById('action-centre'); if (!box || !state.currentUser) return;
+  const scoped = !!state.currentUser.scope_cfl, today = state.todayStr;
+  const ym = state.acMonth = state.acMonth || today.slice(0, 7);
+  const mc = state.camps.filter(c => c.camp_date.slice(0, 7) === ym && c.status !== 'Cancelled' && c.status !== 'Postponed');
+  const done = mc.filter(c => c.status === 'Done').length, due = mc.filter(c => c.camp_date <= today).length, od = mc.filter(c => isOpen(c) && c.camp_date < today).length;
+  const pct = due ? Math.round(done * 100 / due) : 0;
+  const tile = (v, l, cls) => `<div class="rounded-xl p-3 ${cls}"><div class="text-xl font-bold">${v}</div><div class="text-[11px] font-medium">${l}</div></div>`;
+  const months = Array.from({ length: 9 }, (_, i) => shiftMonth(today.slice(0, 7), i - 6));
+
+  // pending by CFL -> person
+  const pend = pendingReports(state.camps), byCfl = {};
+  pend.forEach(c => { const k = c.cfl_name || '-', who = '_team'; ((byCfl[k] = byCfl[k] || {})[who] = byCfl[k][who] || []).push(c); });
+  const pendHtml = Object.keys(byCfl).sort().map(cfl => {
+    const all = Object.values(byCfl[cfl]).flat();
+    const rows = Object.entries(byCfl[cfl]).map(([tid, cs]) => {
+      cs.sort((a, b) => a.camp_date.localeCompare(b.camp_date));
+      const who = tid === '_team' ? 'CFL team' : (cs[0].trainer_name || tid), msg = 'Namaste ' + who + ', ' + cs.length + ' camp report(s) are pending in the CFL Portal (oldest: ' + cs[0].village_name + ', ' + cs[0].camp_date + '). Please report them: ' + portalUrl();
+      return `<div class="flex items-center justify-between gap-2 py-1.5"><div><div class="text-xs font-semibold text-slate-800">${escHtml(who)}</div><div class="text-[11px] text-slate-500">${cs.length} pending &bull; oldest ${escHtml(cs[0].camp_date)}</div></div><a target="_blank" rel="noopener" href="${waLink(tid === '_team' ? cflContact(cfl) : mobileOf(tid), msg)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold shrink-0">WhatsApp</a></div>`;
+    }).join('');
+    return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex items-center justify-between gap-2 mb-1"><div class="text-xs font-bold">${cflLink(cfl)} <span class="font-medium text-rose-600">(${all.length})</span></div><a target="_blank" rel="noopener" href="${waLink('', pendingText(all, cfl))}" class="text-[11px] font-semibold text-emerald-700 hover:underline">Share CFL list</a></div><div class="divide-y divide-slate-100">${rows}</div></div>`;
+  }).join('') || `<div class="text-xs text-slate-500">No pending reports. Every past camp is reported.</div>`;
+
+  // calendar
+  const [Y, M] = ym.split('-').map(Number), first = new Date(Y, M - 1, 1).getDay(), dim = new Date(Y, M, 0).getDate();
+  let cells = ''.padStart(0);
+  for (let i = 0; i < first; i++) cells += '<div></div>';
+  for (let d = 1; d <= dim; d++) {
+    const ds = ym + '-' + String(d).padStart(2, '0'), cs = state.camps.filter(c => c.camp_date === ds);
+    const dn = cs.filter(c => c.status === 'Done').length, pd = cs.filter(c => isOpen(c) && ds < today).length, up = cs.filter(c => c.status === 'Planned' && ds >= today).length;
+    const sel = state.acDay === ds;
+    cells += `<button type="button" data-ac-day="${ds}" class="min-h-[52px] rounded-lg border ${sel ? 'border-teal-600 bg-teal-50' : 'border-slate-200 bg-white'} p-1 text-left ${ds === today ? 'ring-1 ring-teal-500' : ''}"><div class="text-[11px] font-semibold text-slate-700">${d}</div><div class="flex flex-wrap gap-0.5 mt-0.5">${dn ? `<span class="px-1 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">${dn}</span>` : ''}${pd ? `<span class="px-1 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">${pd}</span>` : ''}${up ? `<span class="px-1 rounded bg-sky-100 text-sky-800 text-[9px] font-bold">${up}</span>` : ''}</div></button>`;
+  }
+  const dayCamps = state.acDay ? state.camps.filter(c => c.camp_date === state.acDay) : [];
+  const dayHtml = state.acDay ? `<div class="mt-3 space-y-1.5"><div class="text-xs font-semibold text-slate-700">${escHtml(state.acDay)} - ${dayCamps.length} camp(s)</div>${dayCamps.map(c => `<div class="flex items-center justify-between gap-2 border border-slate-200 rounded-xl px-3 py-2"><div class="min-w-0"><div class="text-xs font-semibold text-slate-900 truncate">${escHtml(c.village_name)} <span class="font-normal text-slate-500">${escHtml(c.cfl_name)}</span></div><div class="text-[11px] text-slate-500">${escHtml(c.trainer_name || '')}${c.reported_by_name ? ' &bull; reported by ' + escHtml(c.reported_by_name) : ''}</div></div><div class="flex items-center gap-2 shrink-0">${statusBadge(getEffectiveStatus(c))}<button type="button" data-open-camp="${escHtml(c.camp_id)}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-[11px] font-semibold">Open</button></div></div>`).join('') || '<div class="text-xs text-slate-500">No camps on this day.</div>'}</div>` : '';
+
+  // copy plan
+  const cfls = [...new Set([...state.camps.map(c => c.cfl_name), ...(state.trainers || []).map(t => t.cfl_name)].filter(Boolean))].sort();
+  const sel = 'px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white';
+  const mopts = (cur, arr) => arr.map(m => `<option value="${m}" ${m === cur ? 'selected' : ''}>${monthLabel(m)}</option>`).join('');
+  const futureMonths = Array.from({ length: 9 }, (_, i) => shiftMonth(today.slice(0, 7), i - 3));
+
+  box.innerHTML = `
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div><h3 class="text-base font-bold text-slate-900">Action Centre${scoped ? ' - ' + escHtml(state.currentUser.scope_cfl) : ''}</h3><p class="text-xs text-slate-500">Plan vs reports, who has not reported, and the camp calendar.</p></div>
+      <select id="ac-month" class="${sel}">${mopts(ym, months)}</select>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${tile(mc.length, 'Planned this month', 'bg-sky-50 text-sky-900')}${tile(done, 'Reported', 'bg-emerald-50 text-emerald-900')}${tile(od, 'Overdue', od ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-600')}${tile(pct + '%', 'Reported of due', 'bg-teal-50 text-teal-900')}</div>
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div><div class="text-xs font-bold text-slate-800 mb-2">Pending reports (all months): ${pend.length}</div><div class="space-y-2 max-h-96 overflow-y-auto pr-1">${pendHtml}</div></div>
+      <div><div class="text-xs font-bold text-slate-800 mb-2">Calendar - ${monthLabel(ym)} <span class="font-normal text-slate-500">(green reported, red overdue, blue upcoming)</span></div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-500 mb-1">${['S','M','T','W','T','F','S'].map(x => `<div>${x}</div>`).join('')}</div>
+        <div class="grid grid-cols-7 gap-1">${cells}</div>${dayHtml}</div>
+    </div>
+    <div class="border-t border-slate-100 pt-3 flex flex-wrap items-end gap-2">
+      <div class="text-xs font-bold text-slate-800 w-full">Copy a month's plan</div>
+      ${scoped ? '' : `<select id="ac-copy-cfl" class="${sel}"><option value="">Choose CFL</option>${cfls.map(c => `<option>${escHtml(c)}</option>`).join('')}</select>`}
+      <select id="ac-copy-from" class="${sel}">${mopts(shiftMonth(ym, -1), futureMonths)}</select><span class="text-xs text-slate-500">to</span>
+      <select id="ac-copy-to" class="${sel}">${mopts(ym, futureMonths)}</select>
+      <button type="button" id="ac-copy-btn" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold">Copy plan</button>
+      <a id="ac-weekly" target="_blank" rel="noopener" href="${waLink('', weeklyText())}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold ml-auto">Share weekly summary</a>
+    </div>
+    ${scoped ? '' : '<div id="ac-datacheck" class="border-t border-slate-100 pt-3"></div>'}
+  </div>`;
+  renderDataCheck();
+}
+state.dc = null;
+function renderDataCheck() {
+  const el = document.getElementById('ac-datacheck'); if (!el) return;
+  const btn = 'px-2.5 py-1 rounded-lg text-white text-[11px] font-semibold';
+  const d = state.dc;
+  if (!d) { el.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-xs font-bold text-slate-800">Data check (head office)</div><div class="text-[11px] text-slate-500">Finds camps saved under a wrong CFL name, or given to a trainer of another CFL.</div></div><button type="button" id="dc-run" class="${btn} bg-slate-700">Run check</button></div>`; return; }
+  const unk = d.unknown_cfls.map(u => `<div class="flex flex-wrap items-center gap-2 py-1"><span class="text-xs text-slate-700">"${escHtml(u.cfl_name)}" - ${u.n} camp(s)</span><select class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white"><option value="">Really belongs to...</option>${d.known_cfls.map(c => `<option>${escHtml(c)}</option>`).join('')}</select><button type="button" data-dc-rename="${escHtml(u.cfl_name)}" class="${btn} bg-teal-700">Fix name</button></div>`).join('');
+  const mm = d.mismatch_sample.map(m => `<div class="text-[11px] text-slate-600">${escHtml(m.camp_date)} ${escHtml(m.village_name)} - camp in ${escHtml(m.cfl_name)}, trainer ${escHtml(m.trainer_name)} is from ${escHtml(m.trainer_cfl)} (${escHtml(m.status)})</div>`).join('');
+  el.innerHTML = `<div class="space-y-2"><div class="flex items-center justify-between"><div class="text-xs font-bold text-slate-800">Data check result</div><button type="button" id="dc-run" class="${btn} bg-slate-700">Run again</button></div>
+    ${d.unknown_cfls.length ? `<div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5"><div class="text-xs font-semibold text-rose-700">Camps under an unknown CFL name (nobody can see them)</div>${unk}</div>` : '<div class="text-xs text-emerald-700">All camps are under a known CFL name.</div>'}
+    ${d.mismatch_count ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-1"><div class="text-xs font-semibold text-amber-800">${d.mismatch_count} camp(s) given to a trainer of a different CFL</div>${mm}<button type="button" id="dc-fix" class="${btn} bg-amber-600 mt-1">Give them to a trainer of the camp's own CFL</button></div>` : '<div class="text-xs text-emerald-700">Every camp is with a trainer of its own CFL.</div>'}</div>`;
+}
+document.addEventListener('click', async e => {
+  const run = e.target.id === 'dc-run', fix = e.target.id === 'dc-fix', ren = e.target.closest('[data-dc-rename]');
+  if (!run && !fix && !ren) return;
+  try {
+    if (fix) { if (!(await uiConfirm('Give these camps to a trainer of the camp\'s own CFL? If that CFL has no trainer, they become "CFL team" camps.', { title: 'Fix trainer mismatches', confirmText: 'Fix camps' }))) return; const r = await apiCall('fix_trainer_mismatch', {}); showToast('Fixed ' + r.fixed + ' camp(s)' + (r.no_trainer_in_cfl ? ', ' + r.no_trainer_in_cfl + ' set to "CFL team" because their CFL has no trainer' : '')); }
+    if (ren) { const to = ren.parentElement.querySelector('select').value; if (!to) { showToast('Choose the correct CFL first', 'error'); return; } const r = await apiCall('rename_cfl', { from: ren.dataset.dcRename, to }); showToast('Moved ' + r.renamed + ' camp(s) to ' + to); }
+    state.dc = await apiCall('data_check', {});
+    if (fix || ren) { await loadBootstrap(); renderApp(); }
+    renderDataCheck();
+  } catch (err) { showToast(err.message, 'error'); }
+});
+function weeklyText() {
+  const from = new Date(state.todayStr + 'T00:00:00'); from.setDate(from.getDate() - 6);
+  const f = from.toISOString().slice(0, 10), wk = state.camps.filter(c => c.camp_date >= f && c.camp_date <= state.todayStr);
+  const byCfl = {}; wk.forEach(c => { const x = byCfl[c.cfl_name] = byCfl[c.cfl_name] || { d: 0, p: 0, a: 0 }; if (c.status === 'Done') { x.d++; x.a += Number(c.total_attendees || 0); } else if (isOpen(c)) x.p++; });
+  const lines = Object.keys(byCfl).sort().map(k => '- ' + k + ': ' + byCfl[k].d + ' reported, ' + byCfl[k].p + ' pending, ' + byCfl[k].a + ' attendees');
+  return '*CFL weekly summary* (' + f + ' to ' + state.todayStr + ')\n' + (lines.join('\n') || 'No camps this week.') + '\n\n' + portalUrl();
+}
+document.addEventListener('change', e => { if (e.target.id === 'ac-month') { state.acMonth = e.target.value; state.acDay = null; renderActionCentre(); } });
+document.addEventListener('click', async e => {
+  const day = e.target.closest('[data-ac-day]');
+  if (day) { state.acDay = state.acDay === day.dataset.acDay ? null : day.dataset.acDay; renderActionCentre(); return; }
+  if (e.target.id === 'ac-copy-btn') {
+    const cflEl = document.getElementById('ac-copy-cfl'), from = document.getElementById('ac-copy-from').value, to = document.getElementById('ac-copy-to').value;
+    if (cflEl && !cflEl.value) { showToast('Choose a CFL first', 'error'); return; }
+    if (!(await uiConfirm('Copy the ' + monthLabel(from) + ' plan into ' + monthLabel(to) + '? Existing camps are kept and duplicates are skipped.', { title: 'Copy plan', confirmText: 'Copy plan' }))) return;
+    try { const r = await apiCall('copy_plan', { cfl: cflEl ? cflEl.value : '', from_month: from, to_month: to }); await loadBootstrap(); renderApp(); showToast('Copied ' + r.inserted + ' camp(s), skipped ' + r.duplicates_skipped + ' duplicate(s)'); }
+    catch (err) { showToast(err.message, 'error'); }
+  }
+});
+
+// ---- Excel export: exactly the filtered camps, with summaries ----
+document.getElementById('download-camp-xlsx-btn').addEventListener('click', () => {
+  const rows = dashCamps();
+  if (!rows.length) { showToast('No camps match the current filters', 'error'); return; }
+  const grp = key => { const m = {}; rows.forEach(c => { const k = key(c) || '-'; (m[k] = m[k] || []).push(c); }); return m; };
+  const summary = (label, key) => { const m = grp(key); return [[label, 'Camps', 'Reported', 'Overdue / Locked', 'Reported % of due', 'Reach', 'M', 'F', 'Others']].concat(Object.keys(m).sort().map(k => { const s = dashStats(m[k]); return [k, s.total, s.done, s.overdue, s.pct === null ? '' : s.pct, s.reach, s.m, s.f, s.o]; })); };
+  const rep = {};
+  rows.filter(c => c.status === 'Done').forEach(c => { const k = (c.reported_by_name || '(not recorded)') + '|' + (ROLE_LABELS[c.reported_by_role] || '') + '|' + c.cfl_name; rep[k] = (rep[k] || 0) + 1; });
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([...exportMeta().map(x => [x]), [], EXPORT_HEADERS, ...rows.map(exportRowFor)]), 'Camps');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary('CFL', c => c.cfl_name)), 'CFL Summary');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary('Month', c => (c.camp_date || '').slice(0, 7))), 'Month Summary');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Reporter', 'Role', 'CFL', 'Camps reported']].concat(Object.entries(rep).sort().map(([k, v]) => [...k.split('|'), v]))), 'Reporters');
+  XLSX.writeFile(wb, 'CFL_Camp_Report_' + state.todayStr + '.xlsx');
+  showToast('Excel downloaded (' + rows.length + ' camps matching the filters)');
+});
+
+// ---- who to remind when a CFL has no trainer: its Block Coordinator, else its CFL Admin ----
+function cflContact(cfl) {
+  const up = String(cfl || '').toUpperCase();
+  const pick = list => (list || []).find(x => String(x.cfl_name || '').toUpperCase() === up && Number(x.is_active) !== 0 && x.mobile_number);
+  const p = pick(state.blockCoords) || pick(state.coordinators);
+  return p ? p.mobile_number : '';
+}
+function norm10(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d[0] === '0') d = d.slice(1);
+  return d;
+}
+
+// ---- in-page dialogs (replace the browser's prompt() and confirm()) ----
+function openDialog({ title, message = '', fields = [], submitText = 'OK', cancelText = 'Cancel', danger = false, validate = null }) {
+  return new Promise(resolve => {
+    const prev = document.activeElement, id = 'dlg' + Math.random().toString(36).slice(2, 8);
+    const wrap = document.createElement('div');
+    wrap.className = 'fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-3 bg-slate-900/50';
+    wrap.innerHTML = `<form class="bg-white w-full max-w-md rounded-2xl shadow-xl p-5 space-y-3" role="dialog" aria-modal="true" aria-labelledby="${id}-t" novalidate>
+      <h3 id="${id}-t" class="text-base font-bold text-slate-900">${escHtml(title)}</h3>
+      ${message ? `<p class="text-sm text-slate-600">${escHtml(message)}</p>` : ''}
+      ${fields.map((f, i) => `<div><label for="${id}-${i}" class="block text-xs font-semibold text-slate-700 mb-1">${escHtml(f.label)}</label>
+        <input id="${id}-${i}" name="${escHtml(f.name)}" type="${f.type || 'text'}" value="${escHtml(f.value || '')}" ${f.inputmode ? `inputmode="${f.inputmode}"` : ''} ${f.maxlength ? `maxlength="${f.maxlength}"` : ''} ${f.readonly ? 'readonly' : ''} autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm ${f.readonly ? 'bg-slate-100 text-slate-500' : ''}" />
+        ${f.help ? `<div class="text-[11px] text-slate-500 mt-0.5">${escHtml(f.help)}</div>` : ''}</div>`).join('')}
+      <div data-err class="hidden text-xs font-medium text-rose-600" role="alert"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" data-cancel class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 bg-white">${escHtml(cancelText)}</button>
+        <button type="submit" class="px-4 py-2 rounded-xl text-white text-sm font-semibold ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-teal-700 hover:bg-teal-800'}">${escHtml(submitText)}</button>
+      </div></form>`;
+    document.body.appendChild(wrap);
+    const form = wrap.querySelector('form'), err = wrap.querySelector('[data-err]');
+    const onKey = e => { if (e.key === 'Escape') close(null); };
+    const close = v => { document.removeEventListener('keydown', onKey); wrap.remove(); if (prev && prev.focus) prev.focus(); resolve(v); };
+    document.addEventListener('keydown', onKey);
+    wrap.querySelector('[data-cancel]').addEventListener('click', () => close(null));   // no click-outside dismissal: it is too easy to close by mistake on a phone
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const vals = {}; fields.forEach(f => { vals[f.name] = form.elements[f.name].value.trim(); });
+      const msg = validate ? validate(vals) : '';
+      if (msg) { err.textContent = msg; err.classList.remove('hidden'); return; }
+      close(fields.length ? vals : true);
+    });
+    (fields.length ? form.elements[0] : wrap.querySelector('button[type=submit]')).focus();
+  });
+}
+const uiConfirm = (message, o = {}) => openDialog({ title: o.title || 'Please confirm', message, submitText: o.confirmText || 'Confirm', danger: !!o.danger }).then(v => v === true);
+const uiForm = o => openDialog(o);
+
+// ---- plan period picker (moved here from the Upload tab so tab re-renders cannot affect it) ----
+(function () {
+  const grid = document.getElementById('plan-month-grid');
+  const summary = document.getElementById('plan-range-summary');
+  const hidden = document.getElementById('plan-duration');
+  const NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const now = new Date();
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    return { y: d.getFullYear(), m: d.getMonth(), idx: i };
+  });
+  let start = 0, end = 0;   // indexes into months; default = this month
+  let picking = false;      // true after first tap, waiting for end month
+
+  const label = (x) => NAMES[x.m] + ' ' + x.y;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  function render() {
+    grid.innerHTML = months.map((x) => {
+      const on = x.idx >= start && x.idx <= end;
+      const edge = x.idx === start || x.idx === end;
+      const cls = on
+        ? (edge ? 'bg-teal-700 text-white border-teal-700' : 'bg-teal-100 text-teal-900 border-teal-200')
+        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+      return '<button type="button" data-i="' + x.idx + '" aria-pressed="' + on + '" class="py-1.5 rounded-lg border text-[11px] font-semibold ' + cls + '">' +
+             NAMES[x.m] + (x.m === 0 || x.idx === 0 ? ' ’' + String(x.y).slice(2) : '') + '</button>';
+    }).join('');
+    const n = end - start + 1;
+    const a = months[start], b = months[end];
+    const days = Math.round((new Date(b.y, b.m + 1, 1) - new Date(a.y, a.m, 1)) / 864e5);
+    hidden.value = n + (n === 1 ? ' Month' : ' Months') + ' (' + label(a) + (n > 1 ? ' – ' + label(b) : '') + ')';
+    summary.textContent = picking
+      ? 'Starts ' + label(a) + '. Now tap the last month.'
+      : 'Plan covers ' + label(a) + (n > 1 ? ' to ' + label(b) : '') + ' — ' + n + ' month' + (n > 1 ? 's' : '') + ', ' + days + ' days.';
+  }
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-i]');
+    if (!btn) return;
+    const i = Number(btn.dataset.i);
+    if (!picking) { start = end = i; picking = true; }
+    else { if (i < start) { end = start; start = i; } else { end = i; } picking = false; }
+    render();
+  });
+
+  document.getElementById('plan-presets').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-n]');
+    if (!btn) return;
+    start = 0; end = Number(btn.dataset.n) - 1; picking = false; render();
+  });
+
+  // Use these when publishing / filtering rows
+  window.getPlanRange = function () {
+    const a = months[start], b = months[end];
+    const last = new Date(b.y, b.m + 1, 0).getDate();
+    return {
+      from: a.y + '-' + pad(a.m + 1) + '-01',
+      to: b.y + '-' + pad(b.m + 1) + '-' + pad(last),
+      mode: (document.querySelector('input[name="plan-mode"]:checked') || {}).value || 'add_new'
+    };
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
